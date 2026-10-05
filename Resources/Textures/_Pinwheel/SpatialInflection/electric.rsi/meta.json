@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Sourced from https://github.com/ParadiseSS13/Paradise/blob/master/icons/effects/effects.dmi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "base",
+            "delays": [
+                [
+                    0.2,
+                    0.2,
+                    0.7,
+                    0.2,
+                    0.2,
+                    1.6,
+                    0.2,
+                    0.2,
+                    2.4,
+                    0.2,
+                    0.2,
+                    1.0
+                ]
+            ]
+        },
+        {
+            "name": "collapse"
+        },
+        {
+            "name": "critical"
+        }
+    ]
+}

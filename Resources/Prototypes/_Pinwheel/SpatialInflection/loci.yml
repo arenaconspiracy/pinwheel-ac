@@ -1,5 +1,6 @@
 - type: entity
   abstract: true
+  save: false
   id: BaseInflectionLocus
   categories: [ DoNotMap ]
   name: spatial inflection locus
@@ -9,8 +10,18 @@
   - type: Sprite
     noRot: true
     drawdepth: Effects
-    sprite: Structures/Specific/anomaly.rsi # PLACEHOLDER
-    state: anom1
+    layers:
+      - state: base
+        map: [ "enum.InflectionLocusVisuals.Base" ]
+        shader: unshaded
+      - state: collapse
+        map: [ "enum.InflectionLocusVisuals.Collapse" ]
+        visible: false
+        shader: unshaded
+      - state: critical
+        map: [ "enum.InflectionLocusVisuals.Critical" ]
+        visible: false
+        shader: unshaded
   - type: Appearance
   - type: InteractionOutline
   - type: Clickable
@@ -35,15 +46,6 @@
     soundSpawn:
       collection: LocusSpawn
 
-- type: entity
-  parent: BaseInflectionLocus
-  id: InflectionLocusDebug
-  categories: [ Debug ]
-  components:
-  - type: InflectionLocus
-    criticalMax: 3m
-    criticalMin: 1m
-
 - type: soundCollection
   id: LocusAmbient
   files:
@@ -53,3 +55,49 @@
   id: LocusSpawn
   files:
   - /Audio/Effects/teleport_arrival.ogg # PLACEHOLDER
+
+## Types
+
+- type: entity
+  parent: BaseInflectionLocus
+  id: InflectionLocusDebug
+  categories: [ Debug ]
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/SpatialInflection/electric.rsi
+  - type: InflectionLocus
+    soundCritical:
+      collection:  LocusCriticalElectric
+    criticalMax: 10s
+    criticalMin: 2s
+  - type: InflectionEffectElectric
+  - type: Explosive
+    explosionType: DemolitionCharge
+    maxIntensity: 100
+    intensitySlope: 8
+    totalIntensity: 200
+    tileBreakScale: 5
+    canCreateVacuum: false
+
+- type: entity
+  parent: BaseInflectionLocus
+  id: InflectionLocusElectric
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/SpatialInflection/electric.rsi
+  - type: InflectionLocus
+    soundCritical:
+      collection: LocusCriticalElectric
+  - type: InflectionEffectElectric
+  - type: Explosive
+    explosionType: DemolitionCharge
+    maxIntensity: 100
+    intensitySlope: 8
+    totalIntensity: 200
+    tileBreakScale: 5
+    canCreateVacuum: false
+
+- type: soundCollection
+  id: LocusCriticalElectric
+  files:
+  - /Audio/Items/Anomaly/electricity_crit.ogg

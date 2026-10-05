@@ -1,6 +1,7 @@
 using Content.Shared.Random.Helpers;
 using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network; // FUCK
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Serialization;
@@ -10,9 +11,10 @@ namespace Content.Shared._Pinwheel.SpatialInflection;
 /// <summary>
 /// TBA
 /// </summary>
-public sealed partial class InflectionLocusSystem : EntitySystem
+public abstract partial class InflectionLocusSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
@@ -22,18 +24,26 @@ public sealed partial class InflectionLocusSystem : EntitySystem
         var query = EntityQueryEnumerator<InflectionLocusComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
-            if ((_timing.CurTime < comp.CriticalAt)
-                || (comp.State != LocusState.Live))
-                continue;
+            if ((_timing.CurTime >= comp.CriticalStart)
+                && (comp.State == LocusState.Alive))
+                StartCritical((uid, comp));
 
-            GoCritical((uid, comp));
+            if ((_timing.CurTime >= comp.CriticalEnd)
+                && (comp.State == LocusState.Critical))
+                EndCritical((uid, comp));
         }
     }
 
-    private void GoCritical(Entity<InflectionLocusComponent> ent)
-    { // could reasonably just be part of the query loop but whatever
+    private void StartCritical(Entity<InflectionLocusComponent> ent)
+    {
         ent.Comp.State = LocusState.Critical;
 
+        if (_net.IsServer) // i hate that we need this to not double the sound on clients
+            _audio.PlayPvs(ent.Comp.SoundCritical, ent); // PlayPredicted with null user doesn't work. i've tried
+    }
+
+    private void EndCritical(Entity<InflectionLocusComponent> ent)
+    {
         var ev = new InflectionCriticalEvent();
         RaiseLocalEvent(ent.Owner, ref ev);
     }
@@ -73,7 +83,7 @@ public sealed partial class InflectionLocusSystem : EntitySystem
             // so we're relying on networking to bulldoze the client values
 
         var rTime = rand.Next(ent.Comp.CriticalMin, ent.Comp.CriticalMax);
-        ent.Comp.CriticalAt = _timing.CurTime + rTime; // TODO: this doesn't happen on clients for some reason
+        ent.Comp.CriticalStart = _timing.CurTime + rTime; // TODO: this doesn't happen on clients for some reason
 
         for (int i = 0; i < ent.Comp.ParticleTotal; i++)
         {
@@ -91,7 +101,7 @@ public sealed partial class InflectionLocusSystem : EntitySystem
         Entity<InflectionLocusComponent> ent,
         ref InflectionAffectedEvent args)
     {
-        if (ent.Comp.State != LocusState.Live)
+        if (ent.Comp.State != LocusState.Alive)
             return;
 
         ParticleCheck(ent, args.Type);
@@ -102,16 +112,8 @@ public sealed partial class InflectionLocusSystem : EntitySystem
         Entity<InflectionLocusComponent> ent,
         ref InflectionAbatedEvent args)
     { // TODO: this is never predicted, see AffectedEvent remarks
-        ent.Comp.State = LocusState.Abated;
+        ent.Comp.State = LocusState.Collapsing;
         Log.Info($"{ToPrettyString(ent)} has been abated");
-    }
-
-    [SubscribeLocalEvent]
-    private void OnCritical( // TMP
-        Entity<InflectionLocusComponent> ent,
-        ref InflectionCriticalEvent args)
-    {
-        Log.Info($"{ToPrettyString(ent)} has gone critical");
     }
 }
 
@@ -122,7 +124,7 @@ public sealed partial class InflectionLocusSystem : EntitySystem
 public readonly record struct InflectionAbatedEvent();
 
 /// <summary>
-/// Raised on a locus when hit by an anomalous particle
+/// Raised by <see cref="InflectionParticleSystem"/> on a locus when hit by an anomalous particle
 /// </summary>
 /// <remarks>
 /// only raised on server because it's handled by the projectile
