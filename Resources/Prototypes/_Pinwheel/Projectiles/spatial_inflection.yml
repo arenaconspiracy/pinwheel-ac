@@ -1,7 +1,7 @@
 - type: entity
   abstract: true
   parent: BaseBullet
-  id: BaseProjectileParticleCluster
+  id: BaseProjectileParticle
   name: boson cluster
   categories: [ HideSpawnMenu]
   components:
@@ -35,8 +35,8 @@
     reflective: [ Energy ]
 
 - type: entity
-  parent: BaseProjectileParticleCluster
-  id: ProjectileParticleClusterDelta
+  parent: BaseProjectileParticle
+  id: ProjectileParticleDelta
   components:
   - type: Sprite
     layers:
@@ -46,8 +46,8 @@
     particleType: ParticleDelta
 
 - type: entity
-  parent: BaseProjectileParticleCluster
-  id: ProjectileParticleClusterEpsilon
+  parent: BaseProjectileParticle
+  id: ProjectileParticleEpsilon
   components:
   - type: Sprite
     layers:
@@ -57,8 +57,8 @@
     particleType: ParticleEpsilon
 
 - type: entity
-  parent: BaseProjectileParticleCluster
-  id: ProjectileParticleClusterSigma
+  parent: BaseProjectileParticle
+  id: ProjectileParticleSigma
   components:
   - type: Sprite
     layers:
@@ -68,8 +68,8 @@
     particleType: ParticleSigma
 
 - type: entity
-  parent: BaseProjectileParticleCluster
-  id: ProjectileParticleClusterZeta
+  parent: BaseProjectileParticle
+  id: ProjectileParticleZeta
   components:
   - type: Sprite
     layers:

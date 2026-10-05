@@ -15,23 +15,28 @@ namespace Content.Shared._Pinwheel.SpatialInflection;
 public sealed partial class InflectionLocusComponent : Component
 {
     /// <summary>
+    /// End of the current animation
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    [AutoNetworkedField]
+    public TimeSpan AnimationEnd = TimeSpan.Zero;
+    
+    /// <summary>
+    /// Length of the collapse & critical animations
+    /// </summary>
+    /// <remarks>
+    /// This COULD be split into separate collapse & critical lengths
+    /// and it USED TO BE. but i do NOT want to deal with all that shit
+    /// </remarks>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public TimeSpan AnimationLength = TimeSpan.FromSeconds(10);
+
+    /// <summary>
     /// When should the locus go critical
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     [AutoNetworkedField]
     public TimeSpan CriticalStart = TimeSpan.Zero;
-    
-    /// <summary>
-    /// Length of the critical animation
-    /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
-    [AutoNetworkedField]
-    public TimeSpan CriticalLength = TimeSpan.FromSeconds(10);
-
-    /// <summary>
-    /// When should the locus go critical
-    /// </summary>
-    public TimeSpan CriticalEnd => (CriticalStart + CriticalLength);
 
     /// <summary>
     /// Maximum delay from spawn to criticality
@@ -94,6 +99,7 @@ public sealed partial class InflectionLocusComponent : Component
     /// Is this locus currently going critical
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [AutoNetworkedField]
     public LocusState State = LocusState.Alive;
 
     /// <summary>
@@ -119,12 +125,20 @@ public sealed partial class InflectionLocusComponent : Component
 public enum LocusState : byte
 {
     Alive,
-    Collapsing,
+    Collapse,
     Critical,
 }
 
 [Serializable, NetSerializable]
-public enum InflectionLocusVisuals : byte
+public enum LocusVisualLayers : byte
+{
+    Base,
+    Collapse,
+    Critical,
+}
+
+[Serializable, NetSerializable]
+public enum LocusVisuals : byte
 {
     Base,
     Collapse,

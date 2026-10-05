@@ -12,16 +12,30 @@
     drawdepth: Effects
     layers:
       - state: base
-        map: [ "enum.InflectionLocusVisuals.Base" ]
+        map: [ "enum.LocusVisuals.Base" ]
         shader: unshaded
       - state: collapse
-        map: [ "enum.InflectionLocusVisuals.Collapse" ]
+        map: [ "enum.LocusVisuals.Collapse" ]
         visible: false
         shader: unshaded
       - state: critical
-        map: [ "enum.InflectionLocusVisuals.Critical" ]
+        map: [ "enum.LocusVisuals.Critical" ]
         visible: false
         shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.LocusVisualLayers.Base:
+        enum.LocusVisuals.Base:
+          True: { visible: true}
+          False: { visible: false}
+      enum.LocusVisualLayers.Collapse:
+        enum.LocusVisuals.Collapse:
+          True: { visible: true}
+          False: { visible: false}
+      enum.LocusVisualLayers.Critical:
+        enum.LocusVisuals.Critical:
+          True: { visible: true}
+          False: { visible: false}
   - type: Appearance
   - type: InteractionOutline
   - type: Clickable
@@ -66,6 +80,10 @@
   - type: Sprite
     sprite: _Pinwheel/SpatialInflection/electric.rsi
   - type: InflectionLocus
+    particleTotal: 1
+    particleTypes: [ "ParticleDelta" ]
+    soundCollapse:
+      collection:  LocusCriticalElectric
     soundCritical:
       collection:  LocusCriticalElectric
     criticalMax: 10s
@@ -86,6 +104,8 @@
   - type: Sprite
     sprite: _Pinwheel/SpatialInflection/electric.rsi
   - type: InflectionLocus
+    soundCollapse:
+      collection:  LocusCriticalElectric
     soundCritical:
       collection: LocusCriticalElectric
   - type: InflectionEffectElectric
@@ -96,6 +116,11 @@
     totalIntensity: 200
     tileBreakScale: 5
     canCreateVacuum: false
+
+- type: soundCollection
+  id: LocusCollapseElectric
+  files:
+  - /Audio/Items/Anomaly/electricity_crit.ogg # PLACEHOLDER
 
 - type: soundCollection
   id: LocusCriticalElectric

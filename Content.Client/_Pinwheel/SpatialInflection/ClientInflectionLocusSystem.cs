@@ -13,7 +13,7 @@ public sealed partial class ClientInflectionLocusSystem : InflectionLocusSystem
     [Dependency] private IGameTiming _timing = default!;
 
     public override void Update(float frameTime)
-    { // TODO: make this lerp to collapse scale somehow
+    { // i might hate this even more than the shared loop
         base.Update(frameTime);
 
         var query = EntityQueryEnumerator<InflectionLocusComponent, SpriteComponent>();
@@ -23,13 +23,17 @@ public sealed partial class ClientInflectionLocusSystem : InflectionLocusSystem
             if (locus.State == LocusState.Alive)
                 return;
 
+            var target = (locus.State == LocusState.Collapse) ?
+                locus.ScaleCollapse :
+                locus.ScaleCritical;
+
             var completion = 1f - (float) (
-                (locus.CriticalEnd - _timing.CurTime)
-                / locus.CriticalLength);
+                (locus.AnimationEnd - _timing.CurTime)
+                / locus.AnimationLength);
 
             var scale = new Vector2(
-                MathHelper.Lerp(1f, locus.ScaleCritical.X, completion),
-                MathHelper.Lerp(1f, locus.ScaleCritical.Y, completion));
+                MathHelper.Lerp(1f, target.X, completion),
+                MathHelper.Lerp(1f, target.Y, completion));
             _sprite.SetScale((uid, sprite), scale);
         }
     }
