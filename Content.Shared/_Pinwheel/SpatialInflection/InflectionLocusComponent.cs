@@ -8,7 +8,8 @@ using System.Numerics;
 namespace Content.Shared._Pinwheel.SpatialInflection;
 
 /// <summary>
-/// TBA
+/// Listens for <see cref="InflectionParticleComponent"> collisions
+/// Collapses if received in the right order, otherwise blows the fuck up
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState(fieldDeltas: true)]
@@ -96,7 +97,7 @@ public sealed partial class InflectionLocusComponent : Component
     public Vector2 ScaleCritical = new (0.6f, 1.8f);
 
     /// <summary>
-    /// Is this locus currently going critical
+    /// Lifestage of the locus
     /// </summary>
     [DataField, ViewVariables(VVAccess.ReadOnly)]
     [AutoNetworkedField]

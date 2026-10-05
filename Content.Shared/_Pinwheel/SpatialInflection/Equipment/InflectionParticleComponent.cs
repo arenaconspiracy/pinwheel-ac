@@ -10,7 +10,7 @@ namespace Content.Shared._Pinwheel.SpatialInflection;
 public sealed partial class InflectionParticleComponent : Component
 {
     /// <summary>
-    /// Type of this particle
+    /// This particle's type
     /// </summary>
     /// <remarks>
     /// This is using tags for their validation

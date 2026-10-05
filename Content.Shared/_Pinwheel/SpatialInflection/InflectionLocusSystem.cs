@@ -27,18 +27,21 @@ public abstract partial class InflectionLocusSystem : EntitySystem
     {
         base.Update(frameTime);
 
+
         var query = EntityQueryEnumerator<InflectionLocusComponent>();
         while (query.MoveNext(out var uid, out var comp))
         { // i hate this
-            if ((_timing.CurTime >= comp.CriticalStart)
+            var time = _timing.CurTime; // cache it so we don't re-read it
+
+            if ((time >= comp.CriticalStart)
                 && (comp.State == LocusState.Alive))
                 StartCritical((uid, comp));
 
-            if ((_timing.CurTime >= comp.AnimationEnd)
+            if ((time >= comp.AnimationEnd)
                 && (comp.State == LocusState.Critical))
                 EndCritical((uid, comp));
 
-            if ((_timing.CurTime >= comp.AnimationEnd)
+            if ((time >= comp.AnimationEnd)
                 && (comp.State == LocusState.Collapse))
                 EndCollapse((uid, comp));
         }
