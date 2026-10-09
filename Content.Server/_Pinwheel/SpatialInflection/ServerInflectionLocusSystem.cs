@@ -2,7 +2,7 @@ using Content.Shared._Pinwheel.SpatialInflection;
 
 namespace Content.Server._Pinwheel.SpatialInflection;
 
-/// <inheritdoc/>
+/// <inheritdoc />
 public sealed partial class ServerInflectionLocusSystem : InflectionLocusSystem
 {
 }

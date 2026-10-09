@@ -4,17 +4,18 @@
     "copyright": "Created by TheShuEd (github) for ss14",
     "size": {
         "x": 32,
-        "y": 32
+        "y": 48
     },
     "states": [
         {
             "name": "base",
-            "delays": [
-                [
-                    0.2,
-                    0.2,
-		    0.2
-                ]
+            "delays":
+             [
+                 [
+                     0.2,
+                     0.2,
+                     0.2
+                 ]
             ]
         },
         {

@@ -83,7 +83,7 @@
     particleTotal: 1
     particleTypes: [ "ParticleDelta" ]
     soundCollapse:
-      collection:  LocusCriticalElectric
+      collection:  LocusCollapseElectric
     soundCritical:
       collection:  LocusCriticalElectric
     criticalMax: 10s
@@ -105,7 +105,7 @@
     sprite: _Pinwheel/SpatialInflection/electric.rsi
   - type: InflectionLocus
     soundCollapse:
-      collection:  LocusCriticalElectric
+      collection:  LocusCollapseElectric
     soundCritical:
       collection: LocusCriticalElectric
   - type: InflectionEffectElectric
@@ -117,6 +117,7 @@
     tileBreakScale: 5
     canCreateVacuum: false
 
+# TODO: move all sounds to pinwheel directory
 - type: soundCollection
   id: LocusCollapseElectric
   files:
@@ -126,3 +127,96 @@
   id: LocusCriticalElectric
   files:
   - /Audio/Items/Anomaly/electricity_crit.ogg
+
+- type: entity
+  parent: BaseInflectionLocus
+  id: InflectionLocusFire
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/SpatialInflection/fire.rsi
+  - type: InflectionLocus
+    soundCollapse:
+      collection:  LocusCollapseFire
+    soundCritical:
+      collection: LocusCriticalFire
+  - type: InflectionEffectGas
+    gas:
+      volume: 20
+      temperature: 1000.0
+      moles:
+        Plasma: 700
+  - type: Explosive
+    explosionType: DemolitionCharge
+    maxIntensity: 100
+    intensitySlope: 8
+    totalIntensity: 200
+    tileBreakScale: 5
+    canCreateVacuum: false
+
+- type: soundCollection
+  id: LocusCollapseFire
+  files:
+  - /Audio/Items/Anomaly/pyro_crit.ogg # PLACEHOLDER
+
+- type: soundCollection
+  id: LocusCriticalFire
+  files:
+  - /Audio/Items/Anomaly/pyro_crit.ogg
+
+- type: entity
+  parent: BaseInflectionLocus
+  id: InflectionLocusIce
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/SpatialInflection/ice.rsi
+  - type: InflectionLocus
+    soundCollapse:
+      collection:  LocusCollapseIce
+    soundCritical:
+      collection: LocusCriticalIce
+  - type: InflectionEffectGas
+    gas:
+      volume: 20
+      temperature: 21.0
+      moles:
+        Frezon: 700
+  - type: Explosive
+    explosionType: Cryo
+    maxIntensity: 100
+    intensitySlope: 8
+    totalIntensity: 200
+    tileBreakScale: 5
+    canCreateVacuum: false
+
+- type: soundCollection
+  id: LocusCollapseIce
+  files:
+  - /Audio/Items/Anomaly/ice_crit.ogg # PLACEHOLDER
+
+- type: soundCollection
+  id: LocusCriticalIce
+  files:
+  - /Audio/Items/Anomaly/ice_crit.ogg
+
+- type: entity
+  parent: BaseInflectionLocus
+  id: InflectionLocusShadow
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/SpatialInflection/shadow.rsi
+  - type: InflectionLocus
+    soundCollapse:
+      collection:  LocusCollapseShadow
+    soundCritical:
+      collection: LocusCriticalShadow
+  - type: InflectionEffectShadow
+
+- type: soundCollection
+  id: LocusCollapseShadow
+  files:
+  - /Audio/Items/Anomaly/shadow_crit.ogg # PLACEHOLDER
+
+- type: soundCollection
+  id: LocusCriticalShadow
+  files:
+  - /Audio/Items/Anomaly/shadow_crit.ogg

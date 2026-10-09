@@ -6,7 +6,7 @@ using System.Numerics;
 
 namespace Content.Client._Pinwheel.SpatialInflection;
 
-/// <inheritdoc/>
+/// <inheritdoc />
 public sealed partial class ClientInflectionLocusSystem : InflectionLocusSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
