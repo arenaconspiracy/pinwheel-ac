@@ -1,6 +1,7 @@
 using Content.Shared.Projectiles;
 
 namespace Content.Shared._Pinwheel.SpatialInflection;
+
 /// <summary>
 /// Handles <see cref="BeforeProjectileHitEvent"/>
 /// to raise a <see cref="InflectionAffectedEvent"/> on <see cref="InflectionLocusComponent"/>

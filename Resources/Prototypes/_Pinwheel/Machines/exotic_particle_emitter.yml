@@ -1,0 +1,64 @@
+- type: entity
+  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
+  id: MachineExoticParticleEmitter
+  name: exotic particle emitter
+  description: remind me to write this description later
+  components:
+  # visual
+  - type: Sprite
+    sprite: Structures/Machines/Anomaly/ape.rsi # TODO: move out to pinwheel dir
+    layers:
+    - state: base
+    - state: unshaded
+      shader: unshaded
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Appearance
+  # physics
+  - type: Transform
+    noRot: false
+  - type: Rotatable
+    rotateWhileAnchored: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 50
+        mask: [ MachineMask ]
+        layer: [ MachineLayer ]
+  # UI
+  - type: ActivatableUI
+    key: enum.InflectionEmitterUiKey.Key
+  - type: ActivatableUIRequiresAccess
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.InflectionEmitterUiKey.Key:
+        type: InflectionEmitterBoundUserInterface
+  # functional
+  - type: Gun
+    fireRate: 3
+    projectileSpeed: 10
+    showExamineText: false
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    soundGunshot:
+      collection: ExoticEmitterFire
+  - type: InflectionEmitter
+    projectileTypes:
+      ParticleDelta: ProjectileParticleDelta
+      ParticleEpsilon: ProjectileParticleEpsilon
+      ParticleSigma: ProjectileParticleSigma
+      ParticleZeta: ProjectileParticleZeta
+
+- type: soundCollection
+  id: ExoticEmitterFire
+  files:
+  - /Audio/Weapons/Guns/Gunshots/taser2.ogg

@@ -1,0 +1,86 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+    xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    Title="{Loc 'alienrock-scanner-menu-title'}"
+    MaxSize="400 500"
+    MinSize="400 200"
+    Resizable="false"
+    >
+    <BoxContainer
+        Orientation="Vertical"
+        HorizontalExpand="True"
+        Margin="1"
+        VerticalAlignment="Top">
+
+        <!-- status labels -->
+
+        <PanelContainer
+            HorizontalExpand="True" VerticalExpand="True"
+            VerticalAlignment="Center"
+            MaxHeight="100" MinHeight="60"
+            MouseFilter="Stop">
+            <PanelContainer.PanelOverride>
+                <gfx:StyleBoxFlat BackgroundColor="#202023" BorderThickness="0 0 0 4" BorderColor="#444551"/>
+            </PanelContainer.PanelOverride>
+            <BoxContainer
+                Orientation="Vertical"
+                VerticalAlignment="Center"
+                Margin="15">
+                <Label Text="fgsfds"/>
+                <Label Text="asdasd"/>
+            </BoxContainer>
+        </PanelContainer>
+
+        <!-- button grid -->
+
+        <BoxContainer Orientation = "Horizontal" HorizontalExpand = "True" VerticalExpand="True" Margin="20">
+            <PanelContainer
+                HorizontalExpand="True" VerticalExpand="True"
+                MaxHeight="300" MaxWidth="300"
+                MouseFilter="Stop">
+                <GridContainer Name="ButtonGrid"
+                    Columns="3" Margin="35">
+                    <Label
+                        MinHeight="60" MinWidth="60" Margin="5"/>
+                    <Button
+                        MinHeight="60" MinWidth="60" Margin="5"
+                        Name="ButtonDelta" Text="D"/>
+                    <Label
+                        MinHeight="60" MinWidth="60" Margin="5"/>
+                    <Button
+                        MinHeight="60" MinWidth="60" Margin="5"
+                        Name="ButtonZeta" Text="Z"/>
+                    <Button
+                        MinHeight="60" MinWidth="60" Margin="5"
+                        Name="ButtonFire" Text="F!"/>
+                    <Button
+                        MinHeight="60" MinWidth="60" Margin="5"
+                        Name="ButtonEpsilon" Text="E"/>
+                    <Label
+                        MinHeight="60" MinWidth="60" Margin="5"/>
+                    <Button
+                        MinHeight="60" MinWidth="60" Margin="5"
+                        Name="ButtonSigma" Text="S"/>
+                    <Label
+                         MinHeight="60" MinWidth="60" Margin="5"/>
+                </GridContainer>
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#202023" BorderThickness="4" BorderColor="#444551"/>
+                </PanelContainer.PanelOverride>
+            </PanelContainer>
+        </BoxContainer>
+
+        <!-- footer -->
+
+        <PanelContainer StyleClasses="LowDivider" />
+        <BoxContainer
+            Orientation="Horizontal" HorizontalExpand="True"
+            Margin="10 2 5 0" MinSize="400 25"
+            VerticalAlignment="Center">
+            <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
+            VerticalAlignment="Center" SetSize="19 19"
+            Margin="5"/>
+        </BoxContainer>
+
+    </BoxContainer>
+</controls:FancyWindow>
