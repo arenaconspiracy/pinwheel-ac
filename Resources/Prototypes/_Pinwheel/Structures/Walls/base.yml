@@ -1,0 +1,114 @@
+## Walls
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  - StructureHealthWall
+  id: BaseStructureWallPinwheel # regretably the upstream base uses a good ID so we have to make this concession for now
+  description: Keeps the air in and the space out.
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wall ]
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/solid.rsi
+    drawdepth: Walls
+  - type: Icon
+    sprite: _Pinwheel/Structures/Walls/solid.rsi
+    state: full
+  - type: SunShadowCast
+  - type: TrayScanReveal
+  - type: Occluder
+  - type: Appearance
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask: [ FullTileMask ]
+        layer: [ WallLayer ]
+        density: 1000
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: Rotatable
+  - type: Airtight
+  # functional
+  - type: StructureAlignerPylon
+    pylons:
+    - Door
+    - Firelock
+  - type: Wall
+  - type: IsRoof
+  - type: PlacementReplacement
+    key: walls
+  - type: RadiationBlocker
+    resistance: 2
+  - type: BlockWeather
+  - type: RangedDamageSound
+    soundGroups:
+      Brute:
+        collection:
+          MetalBulletImpact
+    soundTypes:
+      Heat:
+        collection:
+          MetalLaserImpact
+  - type: StaticPrice
+    price: 75
+
+- type: entity
+  abstract: true
+  id: BaseIconSmoothWall
+  components:
+  - type: Sprite
+  - type: IconSmooth
+    key: walls
+    states:
+    - !type:CardinalCornerSpriteSmoothing
+      mask: [ walls ]
+      altMask:
+      - doors
+      - walls
+      - windows
+      base: wall
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructureDynamic
+  - StructureHealthBarrierStrong
+  id: BaseStructureGirder # this is free however
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/girder.rsi
+    state: full
+    drawdepth: Walls
+  - type: Icon
+    sprite: _Pinwheel/Structures/Walls/girder.rsi
+    state: full
+  - type: Appearance
+  - type: InteractionOutline
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        mask: [ MachineMask ]
+        layer: [ GlassAirlockLayer ] # ?????
+        density: 60
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+    noRot: false
