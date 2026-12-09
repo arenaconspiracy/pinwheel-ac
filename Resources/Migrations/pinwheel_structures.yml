@@ -1,5 +1,5 @@
 ## walls
-WallSolid: StructureWallSolid
-WallSolidRust: StructureWallSolidRust
+WallSolid: StructureWallSteel
+WallSolidRust: StructureWallSteelRust
 WallReinforced: StructureWallReinforced
 WallReinforcedRust: StructureWallReinforcedRust

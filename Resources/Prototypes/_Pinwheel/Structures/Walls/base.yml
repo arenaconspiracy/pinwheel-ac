@@ -4,7 +4,6 @@
   abstract: true
   parent:
   - BaseStructure
-  - StructureHealthWall
   id: BaseStructureWallPinwheel # regretably the upstream base uses a good ID so we have to make this concession for now
   description: Keeps the air in and the space out.
   placement:
@@ -13,10 +12,10 @@
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/solid.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_steel.rsi
     drawdepth: Walls
   - type: Icon
-    sprite: _Pinwheel/Structures/Walls/solid.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_steel.rsi
     state: full
   - type: SunShadowCast
   - type: TrayScanReveal
@@ -52,6 +51,8 @@
   - type: RadiationBlocker
     resistance: 2
   - type: BlockWeather
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
   - type: RangedDamageSound
     soundGroups:
       Brute:
@@ -68,7 +69,6 @@
   abstract: true
   id: BaseIconSmoothWall
   components:
-  - type: Sprite
   - type: IconSmooth
     key: walls
     states:
@@ -77,23 +77,24 @@
       altMask:
       - doors
       - walls
-      - windows
       base: wall
 
 - type: entity
   abstract: true
   parent:
   - BaseStructureDynamic
-  - StructureHealthBarrierStrong
   id: BaseStructureGirder # this is free however
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wall ]
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/girder.rsi
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
     state: full
     drawdepth: Walls
   - type: Icon
-    sprite: _Pinwheel/Structures/Walls/girder.rsi
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
     state: full
   - type: Appearance
   - type: InteractionOutline
@@ -112,3 +113,98 @@
   - type: Transform
     anchored: true
     noRot: false
+  # function
+  - type: PlacementReplacement
+    key: walls
+  - type: Damageable
+    damageModifierSet: SteelStaticMod
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseDeltaPressureGlass
+  - BaseStructure
+  id: BaseStructureWindow # they're just transparent walls
+  description: Keeps the air in and lets the light out.
+  placement:
+    mode: SnapgridCenter
+    snap: [ Window ]
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_glass.rsi
+    drawdepth: Walls
+  - type: Icon
+    sprite: _Pinwheel/Structures/Walls/window_glass.rsi
+    state: full
+  - type: TrayScanReveal
+  - type: DamageVisuals
+    thresholds: [5, 10, 20]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: Structures/Windows/cracks.rsi # TODO?: make pinwheel specific?
+  - type: Appearance
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask: [ FullTileMask ]
+        layer: [ GlassLayer ]
+        density: 1000
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    noRot: true
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: Rotatable
+  - type: Airtight
+  - type: WallMount
+    arc: 360 # hack to retain interaction while overlapping grilles
+  # functional
+  - type: StructureAlignerPylon
+    pylons:
+    - Door
+    - Firelock
+  - type: Wall
+  - type: IsRoof
+  - type: PlacementReplacement
+    key: walls
+  - type: BlockWeather
+  - type: Damageable
+    damageModifierSet: GlassMod
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection:
+          GlassSmack
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Repairable
+  - type: InteractionPopup
+    interactSuccessString: comp-window-knock
+    messagePerceivedByOthers: comp-window-knock
+    interactSuccessSound:
+      path: /Audio/Effects/glass_knock.ogg
+  - type: StaticPrice
+    price: 75
+  - type: Tag
+    tags:
+    - ForceFixRotations
+    - Window
+
+- type: entity
+  abstract: true
+  id: BaseIconSmoothWindow
+  components:
+  - type: IconSmooth
+    key: windows
+    states:
+    - !type:CardinalCornerSpriteSmoothing
+      mask: [ windows ]
+      altMask:
+      - windows
+      base: window

@@ -1,12 +1,22 @@
+# StructureWallSteel
+# StructureWallReinforced
+# StructureGirderSteel
+# StructureGirderReinforced
+# StructureWindowGlass
+# StructureWindowReinforced
+# GraphStationGirder
+# a bunch of moribund construction bullshit
+
 - type: entity
   parent:
   - BaseStructureWallPinwheel
   - BaseIconSmoothWall
-  id: StructureWallSolid
-  name: solid wall
+  - StructureHealthWall
+  id: StructureWallSteel
+  name: steel wall
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/solid.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_steel.rsi
   - type: WallReplacementMarker # used by variation gamerules for rusting
   - type: Construction
     graph: GraphStationGirder
@@ -37,11 +47,12 @@
     fx: EffectRCDDeconstruct8
 
 - type: entity
-  parent: StructureWallSolid
-  id: StructureWallSolidRust
+  parent: StructureWallSteel
+  id: StructureWallSteelRust
+  suffix: Rusted
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/solid_rust.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_steel_rust.rsi
   # type: Construction
   # fgs
   # fds
@@ -49,13 +60,13 @@
 - type: entity
   parent:
   - BaseStructureWallPinwheel
-  - StructureHealthWallStrong
   - BaseIconSmoothWall
+  - StructureHealthWallStrong
   id: StructureWallReinforced
   name: reinforced wall
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/reinforced.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_reinforced.rsi
   - type: GenericVisualizer
     visuals:
       enum.ReinforcedWallVisuals.DeconstructionStage:
@@ -88,28 +99,47 @@
 - type: entity
   parent: StructureWallReinforced
   id: StructureWallReinforcedRust
+  suffix: Rusted
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/reinforced_rust.rsi
+    sprite: _Pinwheel/Structures/Walls/wall_reinforced_rust.rsi
   # type: Construction
   # fgs
   # fds
 
 ## Girders
 - type: entity
-  parent: BaseStructureGirder
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrier
   id: StructureGirder
   name: girder
   description: "A large structural assembly made of steel.\nIt needs another layer of metal before it can be considered a wall."
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Walls/girder.rsi
+    sprite: _Pinwheel/Structures/Walls/girder_steel.rsi
   - type: Construction
     graph: GraphStationGirder
     node: girder
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - &SoundMetalBreak !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 2
 
 - type: entity
-  parent: BaseStructureGirder
+  parent:
+  - BaseStructureGirder
+  - StructureHealthBarrier
   id: StructureGirderReinforced
   name: reinforced girder
   description: "A large structural assembly made of steel, inlaid with plasteel beams.\nIt needs another layer of metal before it can be considered a wall."
@@ -119,6 +149,71 @@
   - type: Construction
     graph: GraphStationGirder
     node: girder
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - *SoundMetalBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetPlasteel1:
+            min: 0
+            max: 2
+
+## Windows
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - BaseIconSmoothWindow
+  - StructureHealthBarrier
+  id: StructureWindowGlass
+  name: window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_glass.rsi
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+
+- type: entity
+  parent:
+  - BaseStructureWindow
+  - BaseIconSmoothWindow
+  - StructureHealthBarrierStrong
+  id: StructureWindowReinforced
+  name: reinforced window
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Walls/window_reinforced.rsi
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 120
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlassReinforced:
+            min: 1
+            max: 2
 
 ## Construction
 - type: constructionGraph
@@ -175,7 +270,7 @@
               doAfter: 1
 
     - node: wall
-      entity: StructureWallSolid
+      entity: StructureWallSteel
       edges:
         - to: girder
           completed:
@@ -212,11 +307,11 @@
               doAfter: 2
 
     - node: reinforcedWall
-      entity: StructureWallReinforced
+      entity: StructureWallSteel
       edges:
         - to: reinforcedGirder
           completed:
-            - !type:SpawnPrototype
+            - !type:GivePrototype
               prototype: SheetPlasteel1
               amount: 2
           steps:
@@ -224,12 +319,6 @@
               doAfter: 15
             - tool: Prying
               doAfter: 5
-              completed:
-                - !type:VisualizerDataInt
-                  key: "enum.ShuttleWallVisuals.DeconstructionStage"
-                  data: 1
-            - tool: Prying
-              doAfter: 2
 
 - type: construction
   parent: BaseStructureFullTile
@@ -244,7 +333,7 @@
 
 - type: construction
   parent: ConstructionGirder
-  id: ConstructionWallSolid
+  id: ConstructionWallSteel
   targetNode: wall
 
 - type: construction
