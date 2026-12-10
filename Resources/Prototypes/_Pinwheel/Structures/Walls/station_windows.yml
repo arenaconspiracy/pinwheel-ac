@@ -24,7 +24,7 @@
           !type:PhysShapeAabb
           bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
-        layer: [ GlassAirlockLayer ]
+        layer: [ HighImpassable, MidImpassable, LowImpassable ]
         density: 60
         hard: false
   - type: Construction
@@ -58,6 +58,15 @@
   - type: Construction
     graph: GraphStationWindowframe
     node: NodeWindowframeSteel
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        mask: [ MachineMask ]
+        layer: [ HighImpassable, MidImpassable, LowImpassable ]
+        density: 60
   - type: Destructible
     thresholds:
     - trigger:
@@ -81,6 +90,15 @@
   - type: Construction
     graph: GraphStationWindowframe
     node: NodeWindowframeReinforced
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        mask: [ MachineMask ]
+        layer: [ HighImpassable, MidImpassable, LowImpassable ]
+        density: 60
   - type: Destructible
     thresholds:
     - trigger:

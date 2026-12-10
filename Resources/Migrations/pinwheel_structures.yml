@@ -1,9 +1,12 @@
+# TODO: MapLoader fucking hates you and errors out if a noRot entity is serialized w/ rotation
+# until that is somehow mitigated this needs to wait
+
 ## walls
-WallSolid: StructureWallSteel
-WallSolidRust: StructureWallSteelRust
-WallReinforced: StructureWallReinforced
-WallReinforcedRust: StructureWallReinforcedRust
+#WallSolid: StructureWallSteel
+#WallSolidRust: StructureWallSteelRust
+#WallReinforced: StructureWallSteelReinforced
+#WallReinforcedRust: StructureWallSteelReinforcedRust
 
 ## windows
-Window: StructureWindowGlass
-ReinforcedWindow: StructureWindowReinforced
+#Window: StructureWindowGlass
+#ReinforcedWindow: StructureWindowGlassReinforced
