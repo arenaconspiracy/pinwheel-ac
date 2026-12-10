@@ -43,22 +43,27 @@
                     <Label
                         MinHeight="60" MinWidth="60" Margin="5"/>
                     <Button
+                        MuteSounds="True"
                         MinHeight="60" MinWidth="60" Margin="5"
                         Name="ButtonDelta" Text="D"/>
                     <Label
                         MinHeight="60" MinWidth="60" Margin="5"/>
                     <Button
+                        MuteSounds="True"
                         MinHeight="60" MinWidth="60" Margin="5"
                         Name="ButtonZeta" Text="Z"/>
                     <Button
+                        MuteSounds="True"
                         MinHeight="60" MinWidth="60" Margin="5"
                         Name="ButtonFire" Text="F!"/>
                     <Button
+                        MuteSounds="True"
                         MinHeight="60" MinWidth="60" Margin="5"
                         Name="ButtonEpsilon" Text="E"/>
                     <Label
                         MinHeight="60" MinWidth="60" Margin="5"/>
                     <Button
+                        MuteSounds="True"
                         MinHeight="60" MinWidth="60" Margin="5"
                         Name="ButtonSigma" Text="S"/>
                     <Label

@@ -1,8 +1,12 @@
 - type: entity
-  parent: [ BaseMachinePowered, ConstructibleMachine, BaseConstructibleMachineDestructible ]
-  id: MachineExoticParticleEmitter
+  parent:
+  - BaseMachinePowered
+  - ConstructibleMachine
+  - BaseConstructibleMachineDestructible
+  - StructureHealthMachineStrong
+  id: MachineInflectionEmitter
   name: exotic particle emitter
-  description: remind me to write this description later
+  description: remind me to write this description later -AC
   components:
   # visual
   - type: Sprite
@@ -50,15 +54,36 @@
     selectedMode: SemiAuto
     availableModes: [ SemiAuto ]
     soundGunshot:
-      collection: ExoticEmitterFire
+      collection: InflectionEmitterFire
   - type: InflectionEmitter
     projectileTypes:
       ParticleDelta: ProjectileParticleDelta
       ParticleEpsilon: ProjectileParticleEpsilon
       ParticleSigma: ProjectileParticleSigma
       ParticleZeta: ProjectileParticleZeta
+    soundButtonAppend:
+      collection: InflectionEmitterButtonAppend
+    soundButtonConfirm:
+      collection: InflectionEmitterButtonConfirm
+    soundButtonDeny:
+      collection: InflectionEmitterButtonDeny
 
 - type: soundCollection
-  id: ExoticEmitterFire
+  id: InflectionEmitterButtonAppend
+  files:
+  - /Audio/Effects/Arcade/newgame.ogg # TMP
+
+- type: soundCollection
+  id: InflectionEmitterButtonConfirm
+  files:
+  - /Audio/Weapons/Guns/Gunshots/taser2.ogg
+
+- type: soundCollection
+  id: InflectionEmitterButtonDeny
+  files:
+  - /Audio/Weapons/Guns/Gunshots/taser2.ogg
+
+- type: soundCollection
+  id: InflectionEmitterFire
   files:
   - /Audio/Weapons/Guns/Gunshots/taser2.ogg
