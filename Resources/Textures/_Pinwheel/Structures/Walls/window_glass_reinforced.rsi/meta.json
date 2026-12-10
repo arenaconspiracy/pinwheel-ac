@@ -38,6 +38,9 @@
         {
             "name": "window6",
             "directions": 4
+        },
+        {
+             "name": "deconstruct"
         }
     ]
 }

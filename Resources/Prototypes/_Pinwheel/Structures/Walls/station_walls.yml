@@ -13,7 +13,7 @@
   - StructureHealthBarrierWeak
   id: StructureGirderSteelBroken
   name: broken girder
-  description: "A large structural assmebly made of steel.\nIt's completely wrecked, not posing any obstacle, it needs to be scrapped and remade before it can be considered a wall."
+  description: "A large structural assembly made of steel.\nIt's completely wrecked, not posing any obstacle, it needs to be scrapped and remade before it can be considered a wall."
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Walls/girder_steel_broken.rsi
@@ -162,7 +162,7 @@
       enum.ReinforcedWallVisuals.DeconstructionStage:
         SteelReinforcedWallVisualLayers.Deconstruction:
           -1: { visible: false }
-          1: { state: deconstruct, visible: true} # TODO: this is using a placeholder sprite
+          1: { state: deconstruct, visible: true } # TODO: this is using a placeholder sprite
   - type: ReinforcedWallReplacementMarker
   - type: Construction
     graph: GraphStationGirder
