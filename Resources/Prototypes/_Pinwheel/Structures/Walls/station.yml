@@ -112,7 +112,7 @@
   parent:
   - BaseStructureGirder
   - StructureHealthBarrier
-  id: StructureGirder
+  id: StructureGirderSteel
   name: girder
   description: "A large structural assembly made of steel.\nIt needs another layer of metal before it can be considered a wall."
   components:
@@ -232,7 +232,7 @@
               doAfter: 1
 
     - node: girder
-      entity: Girder
+      entity: StructureGirderSteel
       edges:
         - to: start
           completed:
@@ -267,7 +267,7 @@
           steps:
             - material: Plasteel
               amount: 2
-              doAfter: 1
+              doAfter: 2
 
     - node: wall
       entity: StructureWallSteel
@@ -282,7 +282,7 @@
               doAfter: 10
 
     - node: reinforcedGirder
-      entity: ReinforcedGirder
+      entity: StructureGirderReinforced
       edges:
         - to: reinforcedWall
           completed:
@@ -293,7 +293,7 @@
           steps:
             - material: Plasteel
               amount: 2
-              doAfter: 1
+              doAfter: 2
 
         - to: girder
           completed:
@@ -302,12 +302,14 @@
             - !type:SpawnPrototype
               prototype: SheetPlasteel1
               amount: 2
+          conditions:
+            - !type:EntityAnchored {}
           steps:
             - tool: Screwing
               doAfter: 2
 
     - node: reinforcedWall
-      entity: StructureWallSteel
+      entity: StructureWallReinforced
       edges:
         - to: reinforcedGirder
           completed:
