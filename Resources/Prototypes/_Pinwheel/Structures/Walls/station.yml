@@ -72,11 +72,11 @@
       enum.ReinforcedWallVisuals.DeconstructionStage:
         ReinforcedWallVisualLayers.Deconstruction:
           -1: { visible: false }
-          1: { state: reinf_construct-1, visible: true}
+          1: { state: deconstruct, visible: true} # TODO: this is using a placeholder sprite
   - type: ReinforcedWallReplacementMarker
   - type: Construction
     graph: GraphStationGirder
-    node: wallReinforced
+    node: reinforcedWall
   - type: Damageable
     damageModifierSet: PlasteelStaticMod
   - type: Destructible
@@ -240,9 +240,6 @@
               prototype: SheetSteel1
               amount: 2
             - !type:DeleteEntity {}
-          conditions:
-            - !type:EntityAnchored
-              anchored: false
           steps:
             - tool: Screwing
               doAfter: 2
@@ -319,6 +316,10 @@
           steps:
             - tool: Welding
               doAfter: 15
+              completed:
+                - !type:VisualizerDataInt
+                  key: "enum.ReinforcedWallVisuals.DeconstructionStage"
+                  data: 1
             - tool: Prying
               doAfter: 5
 

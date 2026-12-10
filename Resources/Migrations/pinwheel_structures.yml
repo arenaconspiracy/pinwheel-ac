@@ -3,3 +3,7 @@ WallSolid: StructureWallSteel
 WallSolidRust: StructureWallSteelRust
 WallReinforced: StructureWallReinforced
 WallReinforcedRust: StructureWallReinforcedRust
+
+## windows
+Window: StructureWindowGlass
+ReinforcedWindow: StructureWindowReinforced
