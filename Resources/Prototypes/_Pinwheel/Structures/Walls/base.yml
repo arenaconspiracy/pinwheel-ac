@@ -75,7 +75,7 @@
   - type: IconSmooth
     key: walls
     states:
-    - !type:CardinalCornerSpriteSmoothing
+    - !type:CornerSpriteSmoothing
       mask: [ walls ]
       altMask:
       - doors
@@ -295,7 +295,7 @@
   - type: IconSmooth
     key: windows
     states:
-    - !type:CardinalCornerSpriteSmoothing
+    - !type:CornerSpriteSmoothing
       mask: [ windows ]
       altMask:
       - windows

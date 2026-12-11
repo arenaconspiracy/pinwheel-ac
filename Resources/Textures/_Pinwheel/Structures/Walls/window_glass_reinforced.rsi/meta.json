@@ -40,6 +40,10 @@
             "directions": 4
         },
         {
+            "name": "window7",
+            "directions": 4
+        },
+        {
              "name": "deconstruct"
         }
     ]

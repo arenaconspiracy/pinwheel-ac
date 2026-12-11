@@ -40,6 +40,10 @@
             "directions": 4
         },
         {
+            "name": "wall7",
+            "directions": 4
+        },
+        {
             "name": "deconstruct"
         }
     ]
