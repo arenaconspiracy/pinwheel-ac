@@ -24,7 +24,7 @@
           !type:PhysShapeAabb
           bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
-        layer: [ HighImpassable, MidImpassable, LowImpassable ]
+        layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
         density: 60
         hard: false
   - type: Construction
@@ -41,7 +41,7 @@
           collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
-          SheetGlass1:
+          SheetSteel1:
             min: 0
             max: 2
 
@@ -65,8 +65,9 @@
           !type:PhysShapeAabb
           bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
-        layer: [ HighImpassable, MidImpassable, LowImpassable ]
+        layer: *FrameLayer
         density: 60
+        hard: false
   - type: Destructible
     thresholds:
     - trigger:
@@ -97,7 +98,7 @@
           !type:PhysShapeAabb
           bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
-        layer: [ HighImpassable, MidImpassable, LowImpassable ]
+        layer: *FrameLayer
         density: 60
   - type: Destructible
     thresholds:

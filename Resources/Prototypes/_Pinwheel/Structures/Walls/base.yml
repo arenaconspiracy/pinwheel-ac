@@ -30,7 +30,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,-0.5,0.5,0.5"
         mask: [ FullTileMask ]
         layer: [ WallLayer ]
         density: 1000
@@ -160,7 +159,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,-0.5,0.5,0.5"
         mask: [ FullTileMask ]
         layer: [ LowImpassable, MidImpassable, HighImpassable, InteractImpassable ]
   - type: Physics
@@ -242,7 +240,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.5,-0.5,0.5,0.5"
         mask: [ FullTileMask ]
         layer: [ GlassLayer ]
         density: 1000
