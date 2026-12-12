@@ -22,7 +22,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
         layer: &FrameLayer [ HighImpassable, MidImpassable, LowImpassable ]
         density: 60
@@ -63,7 +62,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
         layer: *FrameLayer
         density: 60
@@ -96,7 +94,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
         layer: *FrameLayer
         density: 60
@@ -114,7 +111,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
-  - BaseIconSmoothWindow
+  - PropIconSmoothWindow
   - StructureHealthBarrier
   id: StructureWindowGlass
   name: window
@@ -148,7 +145,7 @@
 - type: entity
   parent:
   - BaseStructureWindow
-  - BaseIconSmoothWindow
+  - PropIconSmoothWindow
   - StructureHealthBarrierStrong
   id: StructureWindowGlassReinforced
   name: reinforced window
@@ -201,7 +198,7 @@
         - to: start
           completed:
             - !type:SpawnPrototype
-              prototype: SheetGlass1
+              prototype: SheetSteel1
               amount: 2
             - !type:DeleteEntity {}
           steps:
@@ -225,8 +222,6 @@
           completed:
             - !type:SnapToGrid
               southRotation: true
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - material: Glass
               amount: 2
@@ -236,8 +231,6 @@
           completed:
             - !type:SnapToGrid
               southRotation: false
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - material: MetalRod
               amount: 2
@@ -262,8 +255,6 @@
           completed:
             - !type:SnapToGrid
               southRotation: true
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - material: Glass
               amount: 2
@@ -276,8 +267,6 @@
             - !type:SpawnPrototype
               prototype: PartRodMetal1
               amount: 2
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - tool: Screwing
               doAfter: 2

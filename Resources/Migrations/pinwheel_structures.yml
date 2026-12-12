@@ -1,12 +1,28 @@
 # TODO: MapLoader fucking hates you and errors out if a noRot entity is serialized w/ rotation
 # until that is somehow mitigated this needs to wait
 
+## other
+
+#Grille: StructureGrille
+#GrilleBroken: StructureGrilleBroken
+#GrilleDiagonal: StructureGrille
+
 ## walls
+
+#Girder: StructureGirderSteel
+#ReinforcedGirder: StructureGirderSteelReinforced
+
 #WallSolid: StructureWallSteel
+#WallSolidDiagonal: StructureWallSteel
 #WallSolidRust: StructureWallSteelRust
+
 #WallReinforced: StructureWallSteelReinforced
+#WallReinforcedDiagonal: StructureWallSteelReinforced
 #WallReinforcedRust: StructureWallSteelReinforcedRust
 
 ## windows
+
 #Window: StructureWindowGlass
+#WindowDiagonal: StructureWindowGlass
 #ReinforcedWindow: StructureWindowGlassReinforced
+#ReinforcedWindowDiagonal: StructureWindowGlassReinforced

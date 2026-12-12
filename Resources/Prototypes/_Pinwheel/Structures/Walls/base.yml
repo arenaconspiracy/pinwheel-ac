@@ -69,7 +69,7 @@
 
 - type: entity
   abstract: true
-  id: BaseIconSmoothWall
+  id: PropIconSmoothWall
   components:
   - type: IconSmooth
     key: walls
@@ -84,7 +84,7 @@
 - type: entity
   abstract: true
   parent:
-  - BaseStructureDynamic
+  - BaseStructure
   id: BaseStructureGirder # this is free however
   placement:
     mode: SnapgridCenter
@@ -106,12 +106,13 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
         layer: [ GlassAirlockLayer ] # ?????
         density: 60
   - type: Physics
     bodyType: Static
+  - type: Anchorable
+    flags: [ Anchorable ]
   - type: Transform
     anchored: true
     noRot: false # TODO: FIX MAPLOADER HATING YOU
@@ -287,7 +288,7 @@
 
 - type: entity
   abstract: true
-  id: BaseIconSmoothWindow
+  id: PropIconSmoothWindow
   components:
   - type: IconSmooth
     key: windows

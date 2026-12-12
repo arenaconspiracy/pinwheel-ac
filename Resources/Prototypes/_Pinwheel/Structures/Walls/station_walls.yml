@@ -22,7 +22,6 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45"
         mask: [ MachineMask ]
         layer: [ GlassAirlockLayer ]
         density: 60
@@ -100,7 +99,7 @@
 - type: entity
   parent:
   - BaseStructureWallPinwheel
-  - BaseIconSmoothWall
+  - PropIconSmoothWall
   - StructureHealthWall
   id: StructureWallSteel
   name: steel wall
@@ -150,7 +149,7 @@
 - type: entity
   parent:
   - BaseStructureWallPinwheel
-  - BaseIconSmoothWall
+  - PropIconSmoothWall
   - StructureHealthWallStrong
   id: StructureWallSteelReinforced
   name: reinforced wall
@@ -243,8 +242,6 @@
           completed:
             - !type:SnapToGrid
               southRotation: true
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - material: Steel
               amount: 2
@@ -254,8 +251,6 @@
           completed:
             - !type:SnapToGrid
               southRotation: false
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - material: Plasteel
               amount: 2
@@ -280,8 +275,6 @@
           completed:
             - !type:SnapToGrid
               southRotation: true
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - material: Plasteel
               amount: 2
@@ -294,8 +287,6 @@
             - !type:SpawnPrototype
               prototype: SheetPlasteel1
               amount: 2
-          conditions:
-            - !type:EntityAnchored {}
           steps:
             - tool: Screwing
               doAfter: 2
