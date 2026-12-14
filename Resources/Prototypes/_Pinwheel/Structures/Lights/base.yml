@@ -1,0 +1,142 @@
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  - StructureHealthFurniture
+  id: BaseStructureLightGeneric
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wallmount ]
+  name: light fixture
+  description: 
+  components:
+  # visual
+  - type: Sprite
+    drawdepth: WallMountedItems
+    offset: 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
+    layers:
+    - map: [ "enum.PoweredLightLayers.Base" ]
+      state: base
+    - map: [ "enum.PoweredLightLayers.Glow" ]
+      state: bulb
+      shader: unshaded
+  - type: PoweredLightVisuals
+    blinkingSound:
+      path: "/Audio/Machines/light_tube_on.ogg"
+    spriteStateMap:
+      empty: base
+      off: bulb
+      on: bulb
+      broken: bulb
+      burned: burned
+  - type: Appearance
+  - type: PointLight
+    color: "#FFE4C3" # 5000K temperature
+    energy: 0.8
+    radius: 10
+    softness: 1
+    offset: 0, -1.25
+  - type: Clickable
+  - type: InteractionOutline
+  # physics
+  - type: PlacementReplacement
+    key: lights
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 2
+    popupText: powered-light-component-burn-hand
+  - type: WallMount
+    arc: 180
+  # functional
+  - type: ContainerContainer
+    containers:
+      light_bulb: !type:ContainerSlot
+  - type: ApcPowerReceiver
+  - type: ExtensionCableReceiver
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: SmartLight
+  - type: WirelessNetwork
+    range: 200
+  - type: DeviceLinkSink
+    ports: [ On, Off, Toggle ]
+  - type: PoweredLight
+    bulb: Tube
+  - type: Damageable
+    damageModifierSets: SteelMod # the presumably glass bulb will have steel resistance but that's functionally irrelevant
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: GlassSmash
+
+- type: entity
+  abstract: true
+  parent: BaseStructureLightGeneric
+  id: BaseStructureLightWallTube
+  name: tube light fixture
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Lights/wall_tube.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.65,0.4,-0.35"
+        density: 190
+        mask: [ None ]
+        layer: [ TabletopMachineLayer ]
+  - type: PoweredLight
+    bulb: Tube
+
+- type: entity
+  abstract: true
+  parent: BaseStructureLightGeneric
+  id: BaseStructureLightWallBulb
+  name: lightbulb fixture
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Lights/wall_bulb.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.65,0.2,-0.35"
+        density: 190
+        mask: [ None ]
+        layer: [ TabletopMachineLayer ]
+  - type: PoweredLight
+    bulb: Bulb
+
+- type: entity
+  abstract: true
+  parent: BaseStructureLightGeneric
+  id: BaseStructureLightFloorTube
+  name: light post
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Structures/Lights/wall_bulb.rsi
+    #sprite: Structures/Lighting/LightPosts/small_light_post.rsi # TODO: make bespoke
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 190
+        mask: [ MachineMask ]
+        layer: [ MachineLayer ]
+  - type: PoweredLight
+    bulb: Tube
