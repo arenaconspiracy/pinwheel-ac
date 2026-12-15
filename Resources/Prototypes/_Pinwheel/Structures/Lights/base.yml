@@ -13,10 +13,8 @@
   # visual
   - type: Sprite
     drawdepth: WallMountedItems
-    offset: 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
     layers:
-    - map: [ "enum.PoweredLightLayers.Base" ]
-      state: base
+    - state: base
     - map: [ "enum.PoweredLightLayers.Glow" ]
       state: bulb
       shader: unshaded
@@ -27,8 +25,8 @@
       empty: base
       off: bulb
       on: bulb
-      broken: bulb
-      burned: burned
+      broken: broken
+      burned: burnt
   - type: Appearance
   - type: PointLight
     color: "#FFE4C3" # 5000K temperature
@@ -88,6 +86,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Lights/wall_tube.rsi
+    offset: 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
   - type: Fixtures
     fixtures:
       fix1:
@@ -108,6 +107,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Lights/wall_bulb.rsi
+    offset: 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
   - type: Fixtures
     fixtures:
       fix1:
@@ -127,8 +127,7 @@
   name: light post
   components:
   - type: Sprite
-    sprite: _Pinwheel/Structures/Lights/wall_bulb.rsi
-    #sprite: Structures/Lighting/LightPosts/small_light_post.rsi # TODO: make bespoke
+    sprite: _Pinwheel/Structures/Lights/floor_tube.rsi
   - type: Fixtures
     fixtures:
       fix1:

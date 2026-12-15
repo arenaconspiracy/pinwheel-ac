@@ -8,10 +8,16 @@
   },
   "states": [
     {
-        "name": "base"
+      "name": "base"
     },
     {
-        "name": "bulb"
+      "name": "broken"
+    },
+    {
+      "name": "bulb"
+    },
+    {
+      "name": "burnt"
     }
   ]
 }
