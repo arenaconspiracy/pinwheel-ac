@@ -1,0 +1,104 @@
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeEmpty
+  suffix: Empty
+
+## special
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeExterior
+  suffix: Basic, Exterior
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: ExteriorLightTube
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeFluorescent
+  suffix: Basic, Fluorescent
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTube
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeLed
+  suffix: Basic, LED
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LedLightTube
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeSodium
+  suffix: Basic, Sodium
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: SodiumLightTube
+
+## colored
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeBlack
+  suffix: Colored, black
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalBlack
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeRed
+  suffix: Colored, red
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalRed
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubePink
+  suffix: Colored, pink
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalPink
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeBlue
+  suffix: Colored, blue
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalBlue
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeCyan
+  suffix: Colored, cyan
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalCyan
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeGreen
+  suffix: Colored, green
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalGreen
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeYellow
+  suffix: Colored, yellow
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalYellow
+
+- type: entity
+  parent: BaseStructureLightFloorTube
+  id: StructureLightFloorTubeOrange
+  suffix: Colored, orange
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTubeCrystalOrange

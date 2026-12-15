@@ -18,6 +18,9 @@
     },
     {
       "name": "burnt"
+    },
+    {
+      "name": "destroyed"
     }
   ]
 }

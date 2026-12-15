@@ -2,13 +2,13 @@
   abstract: true
   parent:
   - BaseStructure
-  - StructureHealthFurniture
+  - StructureHealthFurnitureStrong
   id: BaseStructureLightGeneric
   placement:
     mode: SnapgridCenter
     snap: [ Wallmount ]
   name: light fixture
-  description: 
+  description: Draws power from the grid, and turns it into light by pushing it through a bulb.
   components:
   # visual
   - type: Sprite
@@ -37,6 +37,10 @@
   - type: Clickable
   - type: InteractionOutline
   # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        density: &FixtureDensity 190
   - type: PlacementReplacement
     key: lights
   - type: DamageOnInteract
@@ -46,6 +50,13 @@
     popupText: powered-light-component-burn-hand
   - type: WallMount
     arc: 180
+  # sound
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
   # functional
   - type: ContainerContainer
     containers:
@@ -67,16 +78,59 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 40
+        damage: 80
       behaviors:
       - !type:EmptyAllContainersBehaviour
       - !type:PlaySoundBehavior
         sound:
-          collection: GlassBreak
-  - type: MeleeSound
-    soundGroups:
-      Brute:
-        collection: GlassSmash
+          collection: MetalCrunch
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  - StructureHealthFurnitureStrong
+  id: BaseStructureLightGenericDestroyed
+  suffix: Destroyed
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wallmount ]
+  name: destroyed light fixture
+  description: It's too wrecked to hold a bulb, you can only scrap it now.
+  components:
+  # visual
+  - type: Sprite
+    drawdepth: WallMountedItems
+    layers:
+    - state: destroyed
+  - type: Clickable
+  - type: InteractionOutline
+  # physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        density: *FixtureDensity
+  - type: PlacementReplacement
+    key: lights
+  - type: WallMount
+    arc: 180
+  # functional
+  - type: Damageable
+    damageModifierSets: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalCrunch
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
 
 - type: entity
   abstract: true
@@ -86,16 +140,25 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Lights/wall_tube.rsi
-    offset: 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
+    offset: &WallOffset 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
+        shape: &TubeShape
           !type:PhysShapeAabb
           bounds: "-0.4,-0.65,0.4,-0.35"
-        density: 190
         mask: [ None ]
         layer: [ TabletopMachineLayer ]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalCrunch
   - type: PoweredLight
     bulb: Tube
 
@@ -107,14 +170,13 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Structures/Lights/wall_bulb.rsi
-    offset: 0, -0.09375 # ( ( 1/ 32 ) * 3 ) a whopping 3 pixels out of 32 in a tile
+    offset: *WallOffset
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
+        shape: &BulbShape
           !type:PhysShapeAabb
           bounds: "-0.2,-0.65,0.2,-0.35"
-        density: 190
         mask: [ None ]
         layer: [ TabletopMachineLayer ]
   - type: PoweredLight
@@ -131,10 +193,9 @@
   - type: Fixtures
     fixtures:
       fix1:
-        shape:
+        shape: &PostShape
           !type:PhysShapeCircle
           radius: 0.3
-        density: 190
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
   - type: PoweredLight

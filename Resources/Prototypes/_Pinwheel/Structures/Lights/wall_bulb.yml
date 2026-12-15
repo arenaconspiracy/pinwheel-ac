@@ -1,0 +1,120 @@
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbEmpty
+  suffix: Empty
+
+## special
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbDim
+  suffix: Basic, Dim
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: DimLightBulb
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbIncandescent
+  suffix: Basic, Incandescent
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulb
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbIncandescentOld
+  suffix: Basic, Incandescent old
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbOld
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbLed
+  suffix: Basic, LED
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LedLightBulb
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbService
+  suffix: Basic, Service
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: ServiceLightBulb
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbWarm
+  suffix: Basic, Warm
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: WarmLightBulb
+
+## colored
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbBlack
+  suffix: Colored, black
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalBlack
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbRed
+  suffix: Colored, red
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalRed
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbPink
+  suffix: Colored, pink
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalPink
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbBlue
+  suffix: Colored, blue
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalBlue
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbCyan
+  suffix: Colored, cyan
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalCyan
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbGreen
+  suffix: Colored, green
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalGreen
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbYellow
+  suffix: Colored, yellow
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalYellow
+
+- type: entity
+  parent: BaseStructureLightWallBulb
+  id: StructureLightWallBulbOrange
+  suffix: Colored, orange
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightBulbCrystalOrange
