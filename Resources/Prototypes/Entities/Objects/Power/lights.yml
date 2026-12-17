@@ -280,6 +280,10 @@
     BurningTemperature: 350
     PowerUse: 100
     shortName: comp-light-bulb-exterior
+  - type: NewLightBulb # TODO: not here
+    lightColor: "#B4FCF0"
+    lightEnergy: 4.5
+    lightRadius: 12
 
 - type: entity
   parent: BaseLightTube

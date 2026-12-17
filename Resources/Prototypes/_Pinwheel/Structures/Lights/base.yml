@@ -14,10 +14,23 @@
   - type: Sprite
     drawdepth: WallMountedItems
     layers:
-    - state: base
-    - map: [ "enum.PoweredLightLayers.Glow" ]
+    - map: [ "enum.LightFixtureVisuals.Base" ]
+      state: base
+    - map: [ "enum.LightFixtureVisuals.Bulb" ]
       state: bulb
       shader: unshaded
+  - type: GenericVisualizer
+    visuals:
+      enum.LightFixtureVisuals.Base:
+        enum.LightFixtureVisuals.Base:
+          0: { state: base }
+          1: { state: destroyed }
+      enum.LightFixtureVisuals.Bulb:
+        enum.LightFixtureVisuals.Bulb:
+          0: { state: bulb, visible: false }
+          1: { state: bulb, visble: true }
+          2: { state: broken, visible: true }
+          3: { state: burned, visible: true }
   - type: PoweredLightVisuals
     blinkingSound:
       path: "/Audio/Machines/light_tube_on.ogg"
@@ -58,9 +71,10 @@
     sound:
       path: /Audio/Ambience/Objects/light_hum.ogg
   # functional
+  - type: LightFixture
   - type: ContainerContainer
     containers:
-      light_bulb: !type:ContainerSlot
+      LightFixtureComponent: !type:ContainerSlot
   - type: ApcPowerReceiver
   - type: ExtensionCableReceiver
   - type: DeviceNetwork
@@ -70,8 +84,6 @@
     range: 200
   - type: DeviceLinkSink
     ports: [ On, Off, Toggle ]
-  - type: PoweredLight
-    bulb: Tube
   - type: Damageable
     damageModifierSets: SteelMod # the presumably glass bulb will have steel resistance but that's functionally irrelevant
   - type: Destructible
@@ -159,8 +171,6 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalCrunch
-  - type: PoweredLight
-    bulb: Tube
 
 - type: entity
   abstract: true
@@ -179,8 +189,6 @@
           bounds: "-0.2,-0.65,0.2,-0.35"
         mask: [ None ]
         layer: [ TabletopMachineLayer ]
-  - type: PoweredLight
-    bulb: Bulb
 
 - type: entity
   abstract: true
@@ -198,5 +206,3 @@
           radius: 0.3
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
-  - type: PoweredLight
-    bulb: Tube

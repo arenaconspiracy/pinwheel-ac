@@ -10,8 +10,10 @@
   id: StructureLightWallTubeExterior
   suffix: Basic, Exterior
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: ExteriorLightTube
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - ExteriorLightTube
 
 - type: entity
   parent: BaseStructureLightWallTube
