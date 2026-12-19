@@ -31,34 +31,35 @@ public sealed partial class LightFixtureComponent : Component
     public bool StatusGlowing = false;
 
     ///<summary>Container holding the light bulb.</summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadOnly)]
     public ContainerSlot? LightContainer;
 
     /// <summary>Length of DoAfter for removing bulbs by hand.</summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField]
+    [ViewVariables(VVAccess.ReadOnly)]
     public TimeSpan BulbRemoveTime = TimeSpan.FromSeconds(2);
 
     /// <summary>Offset for bulbs ejected by light replacers.</summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField]
+    [ViewVariables(VVAccess.ReadOnly)]
     public Vector2 BulbReplaceOffset = Vector2.Zero;
 
     /// <summary>Whitelist for bulbs fitting this fixture.</summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    [DataField]
+    [ViewVariables(VVAccess.ReadOnly)]
     public EntityWhitelist BulbWhitelist = new();
 
     /// <summary>Value last read from held bulb.</summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public Color BulbColor = Color.White;
 
     /// <summary>Value last read from held bulb.</summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public float BulbEnergy = 1f;
 
     /// <summary>Value last read from held bulb.</summary>
-    [DataField]
+    [DataField, AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public float BulbRadius = 1f;
 

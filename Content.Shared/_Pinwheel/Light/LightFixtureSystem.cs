@@ -21,14 +21,17 @@ public abstract partial class LightFixtureSystem : EntitySystem
         ent.Comp.LightContainer =
             _container.EnsureContainer<ContainerSlot>(ent, nameof(LightFixtureComponent));
 
-        foreach (var contd in ent.Comp.LightContainer.ContainedEntities)
-        {
-            if (!TryComp<NewLightBulbComponent>(contd, out var bulb)) // what's the worst performance impact that could happen
-                return;
+        ReadFromContainer(ent);
+        UpdateLightGlow(ent);
+        UpdateLightProperties(ent);
+    }
 
-            ReadBulbProperties(ent, bulb);
-        }
-
+    [SubscribeLocalEvent]
+    private void OnMapInit(
+        Entity<LightFixtureComponent> ent,
+        ref MapInitEvent args)
+    {
+        ReadFromContainer(ent);
         UpdateLightGlow(ent);
         UpdateLightProperties(ent);
     }
@@ -49,10 +52,9 @@ public abstract partial class LightFixtureSystem : EntitySystem
             return;
 
         ent.Comp.StatusGlowing = args.Powered && ent.Comp.StatusEnabled;
-        Dirty(ent); // TODO: this should only dirty StatusEnabled but idk how
+        Dirty(ent); // TODO: DirtyField StatusGlowing
 
         UpdateLightGlow(ent);
-        UpdateLightProperties(ent); // TODO: here as placeholder
     }
 
     // TODO: read properties on container insert
@@ -71,8 +73,6 @@ public abstract partial class LightFixtureSystem : EntitySystem
 
         if (!_light.TryGetLight(ent.Owner, out var light))
             return;
-
-        Log.Info("UpdateLightProperties");
 
         _light.SetColor(ent.Owner,
             (ent.Comp.BulbColor * ent.Comp.FactorColor), light);
@@ -93,5 +93,20 @@ public abstract partial class LightFixtureSystem : EntitySystem
         ent.Comp.BulbRadius = bulb.LightRadius;
 
         Dirty(ent); // TODO: this should only dirty the bulb fields
+    }
+
+    private void ReadFromContainer(
+        Entity<LightFixtureComponent> ent)
+    { // i hate this method
+        if (ent.Comp.LightContainer is null
+            || ent.Comp.LightContainer.ContainedEntity is null)
+            return;
+
+        if (!TryComp(
+                ent.Comp.LightContainer.ContainedEntity,
+                out NewLightBulbComponent? bulb))
+            return;
+
+        ReadBulbProperties(ent, bulb);
     }
 }

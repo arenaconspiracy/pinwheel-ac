@@ -19,7 +19,7 @@ public sealed partial class ClientLightFixtureSystem : LightFixtureSystem
 
         var data = new PrototypeLayerData
         {
-            Shader = ent.Comp.StatusGlowing ? null : UnshadedShader,
+            Shader = ent.Comp.StatusGlowing ? "" : UnshadedShader,
         };
 
         _sprite.LayerSetData(ent.Owner, LightFixtureVisuals.Bulb, data);
