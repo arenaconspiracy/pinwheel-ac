@@ -58,7 +58,6 @@ public abstract partial class LightFixtureSystem : EntitySystem
     }
 
     // TODO: read properties on container insert
-    // TODO: device link handling for StatusEnabled
 
     protected virtual void UpdateLightGlow(Entity<LightFixtureComponent> ent)
     {

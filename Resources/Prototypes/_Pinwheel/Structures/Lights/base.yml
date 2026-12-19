@@ -67,13 +67,6 @@
       LightFixtureComponent: !type:ContainerSlot
   - type: ApcPowerReceiver
   - type: ExtensionCableReceiver
-  - type: DeviceNetwork
-    deviceNetId: Wireless
-    receiveFrequencyId: SmartLight
-  - type: WirelessNetwork
-    range: 200
-  - type: DeviceLinkSink
-    ports: [ On, Off, Toggle ]
   - type: Damageable
     damageModifierSets: SteelMod # the presumably glass bulb will have steel resistance but that's functionally irrelevant
   - type: Destructible
