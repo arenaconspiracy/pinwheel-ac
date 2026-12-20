@@ -18,9 +18,9 @@ public sealed class InflectionEmitterBoundUserInterface(EntityUid owner, Enum ui
 
         _display = this.CreateWindow<InflectionEmitterDisplay>();
 
-        _display.OnParticleAppend += type => SendPredictedMessage(
+        _display.OnParticleButton += type => SendPredictedMessage(
             new InflectionEmitterParticleMessage(type));
-        _display.OnFireAttempt += () => SendPredictedMessage(
+        _display.OnFireButton += () => SendPredictedMessage(
             new InflectionEmitterFireMessage());
     }
 }

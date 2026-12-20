@@ -17,8 +17,8 @@ public sealed partial class InflectionEmitterDisplay : FancyWindow
     [Dependency] private IEntityManager _ent = default!;
     [Dependency] private IGameTiming _timing= default!;
 
-    public Action<ProtoId<TagPrototype>>? OnParticleAppend;
-    public Action? OnFireAttempt;
+    public Action<ProtoId<TagPrototype>>? OnParticleButton;
+    public Action? OnFireButton;
 
     public InflectionEmitterDisplay()
     {
@@ -30,11 +30,11 @@ public sealed partial class InflectionEmitterDisplay : FancyWindow
         ProtoId<TagPrototype> sigma = "sigma";
         ProtoId<TagPrototype> zeta = "zeta";
 
-        ButtonDelta.OnPressed += type => OnParticleAppend?.Invoke(delta);
-        ButtonEpsilon.OnPressed += type => OnParticleAppend?.Invoke(epsilon);
-        ButtonSigma.OnPressed += type => OnParticleAppend?.Invoke(sigma);
-        ButtonZeta.OnPressed += type => OnParticleAppend?.Invoke(zeta);
+        ButtonDelta.OnPressed += type => OnParticleButton?.Invoke(delta);
+        ButtonEpsilon.OnPressed += type => OnParticleButton?.Invoke(epsilon);
+        ButtonSigma.OnPressed += type => OnParticleButton?.Invoke(sigma);
+        ButtonZeta.OnPressed += type => OnParticleButton?.Invoke(zeta);
 
-        ButtonFire.OnPressed += _ => OnFireAttempt?.Invoke();
+        ButtonFire.OnPressed += _ => OnFireButton?.Invoke();
     }
 }

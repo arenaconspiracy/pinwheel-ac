@@ -1,5 +1,6 @@
 using Content.Shared.Tag;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -8,6 +9,7 @@ namespace Content.Shared._Pinwheel.SpatialInflection.Equipment;
 public sealed partial class InflectionEmitterSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     [SubscribeLocalEvent]
@@ -22,9 +24,8 @@ public sealed partial class InflectionEmitterSystem : EntitySystem
             ent.Comp.SoundButtonConfirm :
             ent.Comp.SoundButtonDeny;
 
-        Log.Info($"{ent} - {args} - {args.User}");
-
-        _audio.PlayPredicted(sound, ent, args.User);
+        if (_net.IsServer) // TODO: somehow get the UI button user for PlayPredicted
+            _audio.PlayPvs(sound, ent);
     }
 
     [SubscribeLocalEvent]
@@ -39,7 +40,8 @@ public sealed partial class InflectionEmitterSystem : EntitySystem
             ent.Comp.SoundButtonAppend :
             ent.Comp.SoundButtonDeny;
 
-        _audio.PlayPredicted(sound, ent, args.User);
+        if (_net.IsServer) // TODO: somehow get the UI button user for PlayPredicted
+            _audio.PlayPvs(sound, ent);
     }
 
     private bool ParticleAppend(
@@ -47,7 +49,7 @@ public sealed partial class InflectionEmitterSystem : EntitySystem
         ProtoId<TagPrototype> type)
     {
         if (ent.Comp.ParticleQueue.Count
-            == ent.Comp.QueueBounds.Y)
+            >= ent.Comp.QueueBounds.Y)
             return false;
 
         ent.Comp.ParticleQueue.Add(type);

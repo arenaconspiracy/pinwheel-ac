@@ -71,19 +71,19 @@
 - type: soundCollection
   id: InflectionEmitterButtonAppend
   files:
-  - /Audio/Effects/Arcade/newgame.ogg # TMP
+  - /Audio/Effects/beep_landmine.ogg # TMP
 
 - type: soundCollection
   id: InflectionEmitterButtonConfirm
   files:
-  - /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - /Audio/Effects/beep1.ogg # TMP
 
 - type: soundCollection
   id: InflectionEmitterButtonDeny
   files:
-  - /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - /Audio/Effects/Arcade/newgame.ogg # TMP
 
 - type: soundCollection
   id: InflectionEmitterFire
   files:
-  - /Audio/Weapons/Guns/Gunshots/taser2.ogg
+  - /Audio/Weapons/Guns/Gunshots/taser2.ogg # TMP
