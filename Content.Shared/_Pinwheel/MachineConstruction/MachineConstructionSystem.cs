@@ -8,16 +8,20 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Pinwheel.MachineConstruction;
 
-///<summary>Handles transforming a board & frame into a target machine given the parts.</summary>
-///<seealso cref="NewMachineBoardComponent"/>
-///<seealso cref="NewMachineFrameComponent"/>
+/// <summary>
+/// Handles transforming a board & frame into a target machine given the parts,
+/// and conversion back into such on destruction.
+/// </summary>
+/// <seealso cref="NewMachineBoardComponent"/>
+/// <seealso cref="NewMachineDestructionComponent"/>
+/// <seealso cref="NewMachineFrameComponent"/>
 public sealed partial class NewMachineFrameSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
-    private const string _containerBoard = (nameof(NewMachineFrameComponent)+"_Board");
-    private const string _containerParts = (nameof(NewMachineFrameComponent)+"_Parts");
+    const string ContainerBoard = (nameof(NewMachineFrameComponent)+"_Board");
+    const string ContainerParts = (nameof(NewMachineFrameComponent)+"_Parts");
 
     [SubscribeLocalEvent]
     private void OnFrameComponentInit(
@@ -25,9 +29,9 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
         ref ComponentInit args)
     {
         ent.Comp.ContainerBoard = _container.EnsureContainer<ContainerSlot>(
-            ent, _containerBoard);
+            ent, ContainerBoard);
         ent.Comp.ContainerParts = _container.EnsureContainer<Container>(
-            ent, _containerParts);
+            ent, ContainerParts);
     }
 
     [SubscribeLocalEvent]
@@ -44,9 +48,7 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
             return; // we don't want to check parts w/o a board
         }
 
-        if (TryInsertByComponent(ent, args.Used)
-            || TryInsertByStack(ent, args.Used)
-            || TryInsertByTag(ent, args.Used))
+        if (TryInsertPart(ent, args.Used))
         {
             args.Handled = true;
             CheckProgress(ent);
@@ -88,43 +90,18 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
         bool inserted = _container.Insert(board.Owner, frame.Comp.ContainerBoard);
 
         if (inserted)
-        { // can this be done better?
-            frame.Comp.PartsComponents = board.Comp.PartsComponents;
-            frame.Comp.PartsStacks     = board.Comp.PartsStacks;
-            frame.Comp.PartsTags       = board.Comp.PartsTags;
-
-            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsComponents));
-            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsStacks));
-            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsTags));
+        {
+            frame.Comp.Parts = board.Comp.Parts; // can this be done better?
+            DirtyField(frame.AsNullable(), nameof(frame.Comp.Parts));
         }
 
         return inserted;
     }
 
-    private bool TryInsertByComponent(
+    private bool TryInsertPart(
         Entity<NewMachineFrameComponent> frame,
         EntityUid part)
     {
-        throw new Exception("Not implemented"); // TODO
-    }
-
-    private bool TryInsertByStack(
-        Entity<NewMachineFrameComponent> frame,
-        Entity<StackComponent?> part)
-    {
-        if (!Resolve(part, ref part.Comp))
-            return false;
-
-        throw new Exception("Not implemented"); // TODO
-    }
-
-    private bool TryInsertByTag(
-        Entity<NewMachineFrameComponent> frame,
-        Entity<TagComponent?> part)
-    {
-        if (!Resolve(part, ref part.Comp))
-            return false;
-
         throw new Exception("Not implemented"); // TODO
     }
 

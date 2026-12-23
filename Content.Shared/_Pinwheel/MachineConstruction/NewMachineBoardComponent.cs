@@ -5,41 +5,43 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Pinwheel.MachineConstruction;
 
-///<summary>Maps frame types to target machines, and defines construction parts.</summary>
-///<seealso cref="NewMachineFrameComponent"/>
+/// <summary>Maps frame types to target machines, and defines construction parts.</summary>
+/// <seealso cref="NewMachineFrameComponent"/>
 [RegisterComponent]
 public sealed partial class NewMachineBoardComponent : Component
 {
-    ///<summary>Map of frame variants to resulting machine entities</summary>
+    /// <summary>Map of frame variants to resulting machine entities</summary>
     [DataField(required: true)]
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<
         ProtoId<TagPrototype>,
         EntProtoId> FrameTypes = new();
 
-    /// <summary>Components required as parts for construction.</summary>
+    /// <summary>Parts & amount required for construction.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<
-        string,
-        GenericPartInfo> PartsComponents = new();
-
-    /// <summary>Material stacks required as parts for construction.</summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<
-        ProtoId<StackPrototype>,
-        GenericPartInfo> PartsStacks = new();
-
-    /// <summary>Tags required as parts for construction.</summary>
-    /// <remarks>As in <see cref="TagComponent"/></remarks>
-    [DataField]
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<
-        ProtoId<TagPrototype>,
-        GenericPartInfo> PartsTags = new();
+        PartDefinition,
+        int> Parts = new();
 }
 
+[DataDefinition, Serializable]
+public partial struct PartDefinition
+{
+    [DataField(required: true)]
+    public ProtoId<StackPrototype> StackFilter;
+
+    [DataField(required: true)]
+    public ProtoId<TagPrototype> TagFilter;
+
+    [DataField(required: true)]
+    public EntProtoId DefaultPrototype;
+
+    [DataField]
+    public LocId? ExamineName;
+}
+
+/*
 [DataDefinition, Serializable]
 public partial struct GenericPartInfo
 { // TODO: can we solve this somehow else?
@@ -52,3 +54,4 @@ public partial struct GenericPartInfo
     [DataField]
     public LocId? ExamineName;
 }
+*/
