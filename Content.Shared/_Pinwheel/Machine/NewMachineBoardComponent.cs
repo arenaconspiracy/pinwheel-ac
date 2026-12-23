@@ -15,6 +15,13 @@ public sealed partial class NewMachineBoardComponent : Component
         ProtoId<TagPrototype>,
         EntProtoId> FrameTypes = new();
 
+    /// <summary>Components required as parts for construction.</summary>
+    [DataField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public Dictionary<
+        string,
+        GenericPartInfo> PartsComponents = new();
+
     /// <summary>Material stacks required as parts for construction.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadOnly)]
@@ -29,13 +36,6 @@ public sealed partial class NewMachineBoardComponent : Component
     public Dictionary<
         ProtoId<TagPrototype>,
         GenericPartInfo> PartsTags = new();
-
-    /// <summary>Components required as parts for construction.</summary>
-    [DataField]
-    [ViewVariables(VVAccess.ReadOnly)]
-    public Dictionary<
-        string,
-        GenericPartInfo> PartsComponents = new();
 }
 
 [DataDefinition, Serializable]

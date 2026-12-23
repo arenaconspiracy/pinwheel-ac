@@ -55,7 +55,8 @@
     completeTool: Screwing
   - type: ContainerContainer
     containers:
-      NewMachineFrame: !type:Container # TODO: wrong
+      NewMachineFrame_Board: !type:ContainerSlot
+      NewMachineFrame_Parts: !type:Container
   - type: Damageable
     damageModifierSet: SteelMod
   - type: Destructible
