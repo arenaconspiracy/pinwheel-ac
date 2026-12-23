@@ -3,8 +3,10 @@ using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._Pinwheel.Machine;
+namespace Content.Shared._Pinwheel.MachineConstruction;
 
+///<summary>Maps frame types to target machines, and defines construction parts.</summary>
+///<seealso cref="NewMachineFrameComponent"/>
 [RegisterComponent]
 public sealed partial class NewMachineBoardComponent : Component
 {
@@ -27,7 +29,7 @@ public sealed partial class NewMachineBoardComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<
         ProtoId<StackPrototype>,
-        int> PartsStacks = new();
+        GenericPartInfo> PartsStacks = new();
 
     /// <summary>Tags required as parts for construction.</summary>
     /// <remarks>As in <see cref="TagComponent"/></remarks>

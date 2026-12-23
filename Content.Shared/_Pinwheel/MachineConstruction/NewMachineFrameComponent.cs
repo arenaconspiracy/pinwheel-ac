@@ -6,8 +6,9 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
-namespace Content.Shared._Pinwheel.Machine;
+namespace Content.Shared._Pinwheel.MachineConstruction;
 
+///<summary>Tracks construction parts for a contained <see cref="NewMachineBoardComponent"/>.</summary>
 [RegisterComponent]
 [NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)]
 public sealed partial class NewMachineFrameComponent : Component
@@ -24,7 +25,7 @@ public sealed partial class NewMachineFrameComponent : Component
     ///<summary>The machine variant this frame is used for.</summary>
     [DataField(required: true)]
     [ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<TagPrototype>? FrameType;
+    public ProtoId<TagPrototype> FrameType = default!;
 
     ///<summary>Tool quality used to complete construction.</summary>
     [DataField(required: true)]
@@ -49,7 +50,7 @@ public sealed partial class NewMachineFrameComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<
         ProtoId<StackPrototype>,
-        int> PartsStacks = new();
+        GenericPartInfo> PartsStacks = new();
 
     /// <summary>Tags required as parts for construction, as read from the board.</summary>
     /// <remarks>As in <see cref="TagComponent"/></remarks>

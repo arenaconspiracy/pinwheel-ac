@@ -1,15 +1,23 @@
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._Pinwheel.Machine;
+namespace Content.Shared._Pinwheel.MachineConstruction;
 
+///<summary>Handles transforming a board & frame into a target machine given the parts.</summary>
+///<seealso cref="NewMachineBoardComponent"/>
+///<seealso cref="NewMachineFrameComponent"/>
 public sealed partial class NewMachineFrameSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
+
+    private const string _containerBoard = (nameof(NewMachineFrameComponent)+"_Board");
+    private const string _containerParts = (nameof(NewMachineFrameComponent)+"_Parts");
 
     [SubscribeLocalEvent]
     private void OnFrameComponentInit(
@@ -17,9 +25,9 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
         ref ComponentInit args)
     {
         ent.Comp.ContainerBoard = _container.EnsureContainer<ContainerSlot>(
-            ent, nameof(NewMachineFrameComponent)+"_Board");
+            ent, _containerBoard);
         ent.Comp.ContainerParts = _container.EnsureContainer<Container>(
-            ent, nameof(NewMachineFrameComponent)+"_Parts");
+            ent, _containerParts);
     }
 
     [SubscribeLocalEvent]
@@ -32,7 +40,7 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
 
         if (!ent.Comp.HasBoard)
         {
-            args.Handled = TryInsertBoard(ent, args.Used);
+            args.Handled = TryInsertBoard(ent, args.Used, args.User);
             return; // we don't want to check parts w/o a board
         }
 
@@ -62,10 +70,20 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
 
     private bool TryInsertBoard(
         Entity<NewMachineFrameComponent> frame,
-        Entity<NewMachineBoardComponent?> board)
+        Entity<NewMachineBoardComponent?> board,
+        EntityUid user)
     {
         if (!Resolve(board, ref board.Comp))
             return false;
+
+        if (!board.Comp.FrameTypes.ContainsKey(
+            frame.Comp.FrameType))
+        {
+            _popup.PopupCursor(
+                Loc.GetString("machine-board-doesnt-fit"),
+                user);
+            return false;
+        }
 
         bool inserted = _container.Insert(board.Owner, frame.Comp.ContainerBoard);
 
