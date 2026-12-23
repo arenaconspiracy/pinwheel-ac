@@ -1,0 +1,127 @@
+- type: Tag
+  id: FrameFloor
+
+- type: Tag
+  id: FrameTable
+
+- type: Tag
+  id: FrameWall
+
+- type: entity
+  abstract: true
+  parent:
+  - BaseStructure
+  - StructureHealthFurnitureStrong
+  id: BaseMachineFrame
+  name: machine frame
+  description: "A metal frame with space for a machine board and various parts for it.\nIt needs a layer of stuff before it can be considered working."
+  placement:
+    mode: SnapgridCenter
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Frames/floor.rsi
+    layers:
+      - map: [ "enum.NewMachineFrameVisuals.Body" ]
+        state: empty
+  - type: GenericVisualizer
+    visuals:
+      enum.NewMachineFrameVisuals.Body:
+        enum.NewMachineFrameVisuals.Body:
+          0: { state: empty }
+          1: { state: filled }
+  - type: Appearance
+  - type: Clickable
+  - type: InteractionOutline
+  # physics
+  - type: Physics
+    bodyType: static
+  - type: Transform
+    anchored: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 190
+        mask: [ MachineMask ]
+        layer: [ MachineLayer ]
+  - type: Anchorable
+    flags: [ Anchorable, Unanchorable ]
+  - type: Pullable
+  # function
+  - type: NewMachineFrame
+    completeTool: Screwing
+  - type: ContainerContainer
+    containers:
+      NewMachineFrame: !type:Container # TODO: wrong
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+
+- type: entity
+  parent: BaseMachineFrame
+  id: MachineFrameFloor
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Frames/floor.rsi
+    snapCardinals: true
+  - type: NewMachineFrame
+    frameType: FrameFloor
+  - type: PlacementReplacement
+    key: machine # ?
+
+- type: entity
+  parent: BaseMachineFrame
+  id: MachineFrameTable
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Frames/table.rsi
+    snapCardinals: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 190
+        mask: [ TabletopMachineMask ]
+        layer: [ TabletopMachineLayer ]
+  - type: PlacementReplacement
+    key: tabletop # ??
+  - type: NewMachineFrame
+    frameType: FrameTable
+
+- type: entity
+  parent:
+  - BaseWallmount
+  - BaseMachineFrame
+  id: MachineFrameWall
+  placement:
+    mode: SnapgridCenter
+    snap: [ Wallmount ]
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Frames/wall.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.65,0.4,-0.35"
+        density: 190
+        mask: [ None ] # not influenced by anything
+        layer: [ TabletopMachineLayer ] # we don't have a better layer for wallmounts
+  - type: PlacementReplacement
+    key: wallmount # ???
+  - type: NewMachineFrame
+    frameType: FrameWall
