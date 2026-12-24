@@ -7,6 +7,11 @@
 - type: Tag
   id: FrameWall
 
+# BaseMachineFrame
+# MachineFrameFloor
+# MachineFrameTable
+# MachineFrameWall
+
 - type: entity
   abstract: true
   parent:
@@ -30,35 +35,16 @@
         enum.NewMachineFrameVisuals.Body:
           0: { state: empty }
           1: { state: filled }
-  - type: Appearance
-  - type: Clickable
-  - type: InteractionOutline
-  # physics
-  - type: Physics
-    bodyType: static
-  - type: Transform
-    anchored: true
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.45
-        density: 190
-        mask: [ MachineMask ]
-        layer: [ MachineLayer ]
-  - type: Anchorable
-    flags: [ Anchorable, Unanchorable ]
-  - type: Pullable
+
   # function
-  - type: NewMachineFrame
-    completeTool: Screwing
   - type: ContainerContainer
     containers:
       NewMachineFrame_Board: !type:ContainerSlot
       NewMachineFrame_Parts: !type:Container
-  - type: Damageable
-    damageModifierSet: SteelMod
+
+  - type: NewMachineFrame
+    completeTool: Screwing
+
   - type: Destructible
     thresholds:
     - trigger:
@@ -70,41 +56,30 @@
           collection: MetalBreak
 
 - type: entity
-  parent: BaseMachineFrame
+  parent:
+  - BaseMachineFloor
+  - BaseMachineFrame
   id: MachineFrameFloor
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Frames/floor.rsi
-    snapCardinals: true
   - type: NewMachineFrame
     frameType: FrameFloor
-  - type: PlacementReplacement
-    key: machine # ?
 
 - type: entity
-  parent: BaseMachineFrame
+  parent:
+  - BaseMachineTable
+  - BaseMachineFrame
   id: MachineFrameTable
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Frames/table.rsi
-    snapCardinals: true
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.3
-        density: 190
-        mask: [ TabletopMachineMask ]
-        layer: [ TabletopMachineLayer ]
-  - type: PlacementReplacement
-    key: tabletop # ??
   - type: NewMachineFrame
     frameType: FrameTable
 
 - type: entity
   parent:
-  - BaseWallmount
+  - BaseMachineWall
   - BaseMachineFrame
   id: MachineFrameWall
   placement:
@@ -113,16 +88,6 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Frames/wall.rsi
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.4,-0.65,0.4,-0.35"
-        density: 190
-        mask: [ None ] # not influenced by anything
-        layer: [ TabletopMachineLayer ] # we don't have a better layer for wallmounts
-  - type: PlacementReplacement
-    key: wallmount # ???
   - type: NewMachineFrame
     frameType: FrameWall
+  - type: RequireProjectileTarget # this is kind of yucky but we don't want destroyed frames to take further damage from gunfire

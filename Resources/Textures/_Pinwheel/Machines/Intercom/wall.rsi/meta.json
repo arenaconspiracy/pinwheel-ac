@@ -1,0 +1,27 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Authored by arenaconspiracy",
+    "source": "https://github.com/pinwheel-sector/pinwheel/",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "base"
+        },
+        {
+            "name": "microphone"
+        },
+        {
+            "name": "speaker"
+        },
+        {
+            "name": "screen"
+        },
+        {
+            "name": "panel"
+        }
+    ]
+}

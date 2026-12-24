@@ -1,0 +1,136 @@
+# BaseMachineIntercom
+# BoardIntercom
+# MachineIntercomFloor
+# MachineIntercomTable
+# MachineIntercomWall
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: BaseMachineIntercom
+  name: intercom
+  description: "Has a toggleable microphone & speaker to send & receive voices over installed frequencies.\nHas space for 3 internal encryption keys."
+  suffix: Empty
+  components:
+  # visual
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Intercom/wall.rsi
+    layers:
+    - state: base
+    - state: screen
+      shader: unshaded
+      visible: false
+      map: [ "enum.PowerDeviceVisualLayers.Powered" ]
+    - state: microphone
+      shader: unshaded
+      visible: false
+      map: [ "enum.RadioDeviceVisualLayers.Broadcasting" ]
+    - state: speaker
+      shader: unshaded
+      visible: false
+      map: [ "enum.RadioDeviceVisualLayers.Speaker" ]
+    - state: panel
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false } 
+      enum.RadioDeviceVisuals.Broadcasting:
+        enum.RadioDeviceVisualLayers.Broadcasting:
+          True: { visible: true }
+          False: { visible: false } 
+      enum.RadioDeviceVisuals.Speaker:
+        enum.RadioDeviceVisualLayers.Speaker:
+          True: { visible: true }
+          False: { visible: false } 
+  - type: WiresVisuals
+  - type: Appearance
+
+  # UI
+  - type: UserInterface
+    interfaces:
+      enum.IntercomUiKey.Key:
+        type: IntercomBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActivatableUIRequiresPower
+  - type: ActivatableUI
+    key: enum.IntercomUiKey.Key
+    singleUser: true
+
+  # functional
+  - type: ApcPowerReceiver
+    load: 100
+  - type: ExtensionCableReceiver
+  - type: Electrified
+    enabled: false
+    usesApcPower: true
+
+  - type: ContainerContainer
+    containers:
+     #board: !type:Container
+      key_slots: !type:Container
+
+  - type: TelecomExempt
+  - type: EncryptionKeyHolder
+    keySlots: 3
+    keysExtractionMethod: Prying
+  - type: RadioMicrophone
+    powerRequired: true
+    unobstructedRequired: true
+    listenRange: 2
+    toggleOnInteract: false
+  - type: RadioSpeaker
+    toggleOnInteract: false
+  - type: VoiceOverride
+    speechVerbOverride: Electricity
+  - type: Speech
+    speechVerb: Robotic
+  - type: Intercom
+
+  - type: WiresPanelSecurity
+  - type: WiresPanel
+  - type: Wires
+    boardName: wires-board-name-intercom
+    layoutId: Intercom
+
+- type: entity
+  parent:
+  - BaseElectronics # TODO: bespoke pinwheel base board
+  id: BoardIntercom
+  name: intercom machine board
+  components:
+  - type: NewMachineBoard
+    frameTypes:
+      FrameFloor: MachineIntercomFloor
+      FrameTable: MachineIntercomTable
+      FrameWall:  MachineIntercomWall
+
+- type: entity
+  parent:
+  - BaseMachineFloor
+  - BaseMachineIntercom
+  id: MachineIntercomFloor
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Intercom/floor.rsi
+
+- type: entity
+  parent:
+  - BaseMachineTable
+  - BaseMachineIntercom
+  id: MachineIntercomTable
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Intercom/table.rsi
+
+- type: entity
+  parent:
+  - BaseMachineWall
+  - BaseMachineIntercom
+  id: MachineIntercomWall
+  components:
+  - type: Sprite
+    sprite: _Pinwheel/Machines/Intercom/wall.rsi

@@ -1,0 +1,110 @@
+# BaseMachineFloor
+# BaseMachineTable
+# BaseMachineWall
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: BaseMachineFloor
+  components:
+  - type: Sprite
+    snapCardinals: true
+  - type: Clickable
+  - type: InteractionOutline
+
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 190
+        mask: [ MachineMask ]
+        layer: [ MachineLayer ]
+
+  - type: Physics
+    bodyType: static
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Anchorable
+    flags: [ Anchorable, Unanchorable ]
+  - type: Pullable
+
+  - type: PlacementReplacement
+    key: FloorMachine
+
+  - type: Damageable
+    damageModifierSet: SteelMod
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: BaseMachineTable
+  components:
+  - type: Sprite
+    snapCardinals: true
+    drawdepth: LargeObjects
+  - type: Clickable
+  - type: InteractionOutline
+
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.3
+        density: 190
+        mask: [ TabletopMachineMask ]
+        layer: [ TabletopMachineLayer ]
+
+  - type: Physics
+    bodyType: static
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+    flags: [ Anchorable, Unanchorable ]
+  - type: Pullable
+  - type: RequireProjectileTarget
+
+  - type: PlacementReplacement
+    key: TableMachine
+  - type: Damageable
+    damageModifierSet: SteelMod
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: BaseMachineWall
+  components:
+  - type: Sprite
+    snapCardinals: false # the default but let's be safe
+  - type: Clickable
+  - type: InteractionOutline
+
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.65,0.4,-0.35"
+        density: 190
+        mask: [ TabletopMachineMask ]
+        layer: [ TabletopMachineLayer ] # we don't have a better wallmount layer
+
+  - type: WallMount
+    arc: 180
+
+  - type: Physics
+    bodyType: static
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+    flags: [ Anchorable ]
+  - type: Pullable
+  - type: Rotatable
+
+  - type: PlacementReplacement
+    key: WallMachine
+  - type: Damageable
+    damageModifierSet: SteelMod
