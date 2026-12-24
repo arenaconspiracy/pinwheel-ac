@@ -8,9 +8,12 @@ namespace Content.Shared._Pinwheel.MachineConstruction;
 [RegisterComponent]
 public sealed partial class MachineDestructionComponent : Component
 {
-    [DataField(required: true)]
+    [DataField("board", required: true)]
     public EntProtoId DestructionBoard;
 
-    [DataField(required: true)]
+    [DataField("frame", required: true)]
     public EntProtoId DestructionFrame;
+
+    // TODO: sounds
+    // TODO: decon behaviors
 }

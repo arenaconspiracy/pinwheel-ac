@@ -37,12 +37,19 @@ public sealed partial class NewMachineFrameComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan CompleteTime = TimeSpan.FromSeconds(2);
 
-    /// <summary>Parts & amount required for construction, as read from the board.</summary>
+    /// <summary>Parts required for construction, as read from the board.</summary>
     [DataField, AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<
-        PartDefinition,
-        int> Parts = new();
+        string,
+        PartDefinition> PartsRequired = new();
+
+    /// <summary>Progress for required parts.</summary>
+    [DataField, AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public Dictionary<
+        string,
+        int> PartsProgress = new();
 }
 
 [Serializable, NetSerializable]

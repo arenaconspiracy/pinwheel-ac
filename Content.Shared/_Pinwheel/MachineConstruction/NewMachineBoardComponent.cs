@@ -7,6 +7,35 @@ namespace Content.Shared._Pinwheel.MachineConstruction;
 
 /// <summary>Maps frame types to target machines, and defines construction parts.</summary>
 /// <seealso cref="NewMachineFrameComponent"/>
+/// <code>
+/// - type: entity
+///   components:
+///   - type: NewMachineBoard
+///     frameTypes: { FrameFloor: MachineLatheCargo }
+///     partsRequired:
+///       Manip: # the name of the key is arbitrary
+///         stackFilter: Manipulator
+///         defaultEntity: MicroManipulatorStockPart
+///         amount: 5
+///       Steel:
+///         stackFilter: Steel
+///         defaultEntity: SheetSteel1
+///         amount: 5
+/// </code>
+/// <code>
+/// - type: entity
+///   components:
+///   - type: NewMachineBoard
+///     frameTypes:
+///       FrameFloor: MachineIntercomFloor
+///       FrameTable: MachineIntercomTable
+///       FrameWall:  MachineIntercomWall
+///     partsRequired:
+///       CableLv:
+///         stackFilter: Cable
+///         amount: 2
+///         defaultEntity: CableApcStack1
+/// </code>
 [RegisterComponent]
 public sealed partial class NewMachineBoardComponent : Component
 {
@@ -17,41 +46,29 @@ public sealed partial class NewMachineBoardComponent : Component
         ProtoId<TagPrototype>,
         EntProtoId> FrameTypes = new();
 
-    /// <summary>Parts & amount required for construction.</summary>
-    [DataField]
+    /// <summary>Parts required for construction.</summary>
+    [DataField(required: true)]
     [ViewVariables(VVAccess.ReadOnly)]
     public Dictionary<
-        PartDefinition,
-        int> Parts = new();
+        string,
+        PartDefinition> PartsRequired = new();
 }
 
 [DataDefinition, Serializable]
 public partial struct PartDefinition
 {
-    [DataField(required: true)]
-    public ProtoId<StackPrototype> StackFilter;
-
-    [DataField(required: true)]
-    public ProtoId<TagPrototype> TagFilter;
-
-    [DataField(required: true)]
-    public EntProtoId DefaultPrototype;
+    [DataField]
+    public ProtoId<StackPrototype>? StackFilter;
 
     [DataField]
-    public LocId? ExamineName;
-}
+    public ProtoId<TagPrototype>? TagFilter;
 
-/*
-[DataDefinition, Serializable]
-public partial struct GenericPartInfo
-{ // TODO: can we solve this somehow else?
+    [DataField(required: true)]
+    public EntProtoId DefaultEntity;
+
     [DataField(required: true)]
     public int Amount;
 
-    [DataField(required: true)]
-    public EntProtoId DefaultPrototype;
-
     [DataField]
     public LocId? ExamineName;
 }
-*/

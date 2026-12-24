@@ -91,8 +91,8 @@ public sealed partial class NewMachineFrameSystem : EntitySystem
 
         if (inserted)
         {
-            frame.Comp.Parts = board.Comp.Parts; // can this be done better?
-            DirtyField(frame.AsNullable(), nameof(frame.Comp.Parts));
+            frame.Comp.PartsRequired = board.Comp.PartsRequired; // can this be done better?
+            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsRequired));
         }
 
         return inserted;

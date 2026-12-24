@@ -1,14 +1,15 @@
 ## Base
 - type: entity
   abstract: true
-  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  parent:
+  - BaseMachineFloor
   id: BaseMachineLathe
   name: lathe
-  description: sample text
+  description: "A complex of material printers and manipulators in an elegant shell.\nUses supplied materials to create various objects."
   components:
   # visual
   - type: Sprite
-    sprite: _Pinwheel/Machines/Lathes/uniform.rsi # i bulldozed the generic lathes and this'll do
+    sprite: _Pinwheel/Machines/Lathes/uniform.rsi
     snapCardinals: true
     layers:
     - state: base-idle
@@ -22,6 +23,7 @@
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
   - type: Appearance
   - type: WiresVisuals
+
   # UI
   - type: UserInterface
     interfaces:
@@ -30,39 +32,19 @@
   - type: ActivatableUI
     key: enum.LatheUiKey.Key
   - type: ActivatableUIRequiresPower
+
   # functional
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeAabb
-          bounds: "-0.4,-0.4,0.4,0.4"
-        density: 190
-        mask: [ MachineMask ]
-        layer: [ MachineLayer ]
-  - type: Damageable
-    damageModifierSet: SteelStaticMod
-  - type: Injurable
-    damageContainer: StructuralInorganic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:PlaySoundBehavior
-        sound:
-          collection: MetalBreak
-      - !type:ChangeConstructionNodeBehavior
-        node: machineFrame
-      - !type:DoActsBehavior
-        acts: [ "Destruction" ]
+  - type: MachineDestruction
+    frame: MachineFrameFloor
   - type: WiresPanel
+
+  - type: ExtensionCableReceiver
   - type: ApcPowerReceiver
     powerLoad: 150
   - type: PowerState
     idlePowerDraw: 150
     workingPowerDraw: 1000
+
   - type: OreSiloClient
   - type: MaterialStorage
     whitelist:
@@ -78,13 +60,19 @@
 
 - type: entity
   abstract: true
-  parent: BaseMachineCircuitboard
+  parent: BaseBoardBasic
   id: BaseBoardLathe
   components:
-  - type: MachineBoard
-    stackRequirements:
-      Manipulator: 5
-      Steel: 5
+  - type: NewMachineBoard
+    partsRequired:
+      Manip:
+        stackFilter: Manipulator
+        defaultEntity: MicroManipulatorStockPart
+        amount: 5
+      Steel:
+        stackFilter: Steel
+        defaultEntity: SheetSteel1
+        amount: 5
 
 ## Departmental techfabs
 - type: entity
@@ -105,7 +93,7 @@
       map: [ "enum.MaterialStorageVisualLayers.Inserting" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheCargo
   - type: Lathe
     runningState: null
@@ -126,8 +114,8 @@
   components:
   - type: Sprite
     state: supply
-  - type: MachineBoard
-    prototype: MachineLatheCargo
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheCargo }
 
 - type: entity
   parent: BaseMachineLathe
@@ -147,7 +135,7 @@
       map: [ "enum.MaterialStorageVisualLayers.Inserting" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheEngineering
   - type: Lathe
     runningState: null
@@ -169,8 +157,8 @@
   components:
   - type: Sprite
     state: engineering
-  - type: MachineBoard
-    prototype: MachineLatheEngineering
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheEngineering }
 
 - type: entity
   parent: BaseMachineLathe
@@ -190,7 +178,7 @@
       map: [ "enum.MaterialStorageVisualLayers.Inserting" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheMedical
   - type: Lathe
     runningState: null
@@ -211,8 +199,8 @@
   components:
   - type: Sprite
     state: medical
-  - type: MachineBoard
-    prototype: MachineLatheMedical
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheMedical }
 
 - type: entity
   parent: BaseMachineLathe
@@ -232,7 +220,7 @@
       map: [ "enum.MaterialStorageVisualLayers.Inserting" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheScience
   - type: Lathe
     runningState: null
@@ -253,8 +241,8 @@
   components:
   - type: Sprite
     state: science
-  - type: MachineBoard
-    prototype: MachineLatheScience
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheScience }
 
 - type: entity
   parent: BaseMachineLathe
@@ -274,7 +262,7 @@
       map: [ "enum.MaterialStorageVisualLayers.Inserting" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheSecurity
   - type: Lathe
     runningState: null
@@ -295,8 +283,8 @@
   components:
   - type: Sprite
     state: security
-  - type: MachineBoard
-    prototype: MachineLatheSecurity
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheSecurity }
 
 - type: entity
   parent: BaseMachineLathe
@@ -316,7 +304,7 @@
       map: [ "enum.MaterialStorageVisualLayers.Inserting" ]
     - state: panel
       map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheService
   - type: Lathe
     runningState: null
@@ -338,8 +326,8 @@
   components:
   - type: Sprite
     state: service
-  - type: MachineBoard
-    prototype: MachineLatheService
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheService }
 
 ## Specifics
 - type: entity
@@ -350,7 +338,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Lathes/biogenerator.rsi
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheBiogenerator
   - type: ProduceMaterialExtractor
   - type: ItemSlots
@@ -379,8 +367,8 @@
   components:
   - type: Sprite
     state: service
-  - type: MachineBoard
-    prototype: MachineLatheBiogenerator
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheBiogenerator }
 
 - type: entity
   parent: BaseMachineLathe
@@ -390,7 +378,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Lathes/cutter.rsi
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheCutter
   - type: Lathe
     unlitRunningState: null
@@ -416,8 +404,8 @@
   components:
   - type: Sprite
     state: service
-  - type: MachineBoard
-    prototype: MachineLatheCutter
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheCutter }
 
 - type: entity
   parent: BaseMachineLathe
@@ -427,7 +415,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Lathes/robotics.rsi
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheRobotics
   - type: Lathe
     staticPacks:
@@ -445,8 +433,8 @@
   components:
   - type: Sprite
     state: science
-  - type: MachineBoard
-    prototype: MachineLatheRobotics
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheRobotics }
 
 - type: entity
   parent: BaseMachineLathe
@@ -456,7 +444,7 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Lathes/uniform.rsi
-  - type: Machine
+  - type: MachineDestruction
     board: BoardLatheUniform
   - type: Lathe
     unlitRunningState: null
@@ -486,5 +474,5 @@
   id: BoardLatheUniform
   name: uniform printer machine board
   components:
-  - type: MachineBoard
-    prototype: MachineLatheUniform
+  - type: NewMachineBoard
+    frameTypes: { FrameFloor: MachineLatheUniform }

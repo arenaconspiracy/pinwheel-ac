@@ -90,6 +90,8 @@
     speechVerb: Robotic
   - type: Intercom
 
+  - type: MachineDestruction
+    board: BoardIntercom
   - type: WiresPanelSecurity
   - type: WiresPanel
   - type: Wires
@@ -97,8 +99,7 @@
     layoutId: Intercom
 
 - type: entity
-  parent:
-  - BaseElectronics # TODO: bespoke pinwheel base board
+  parent: BaseBoardBasic
   id: BoardIntercom
   name: intercom machine board
   components:
@@ -107,6 +108,11 @@
       FrameFloor: MachineIntercomFloor
       FrameTable: MachineIntercomTable
       FrameWall:  MachineIntercomWall
+    partsRequired:
+      CableLv:
+        stackFilter: Cable
+        amount: 2
+        defaultEntity: CableApcStack1
 
 - type: entity
   parent:
@@ -116,6 +122,8 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Intercom/floor.rsi
+  - type: MachineDestruction
+    frame: MachineFrameFloor
 
 - type: entity
   parent:
@@ -125,6 +133,8 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Intercom/table.rsi
+  - type: MachineDestruction
+    frame: MachineFrameTable
 
 - type: entity
   parent:
@@ -134,3 +144,5 @@
   components:
   - type: Sprite
     sprite: _Pinwheel/Machines/Intercom/wall.rsi
+  - type: MachineDestruction
+    frame: MachineFrameWall

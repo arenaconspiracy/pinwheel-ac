@@ -1,6 +1,7 @@
 # BaseMachineFloor
 # BaseMachineTable
 # BaseMachineWall
+# BaseBoardBasic
 
 - type: entity
   abstract: true
@@ -36,6 +37,8 @@
 
   - type: Damageable
     damageModifierSet: SteelMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
 
 - type: entity
   abstract: true
@@ -69,8 +72,11 @@
 
   - type: PlacementReplacement
     key: TableMachine
+
   - type: Damageable
     damageModifierSet: SteelMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
 
 - type: entity
   abstract: true
@@ -106,5 +112,31 @@
 
   - type: PlacementReplacement
     key: WallMachine
+
   - type: Damageable
     damageModifierSet: SteelMod
+  - type: Injurable
+    damageContainer: StructuralInorganic
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: BaseBoardBasic
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi # TODO: split this out into a board RSI instead of the mess this is
+    state: generic
+  - type: Item
+    storedRotation: -90
+  - type: PhysicalComposition
+    materialComposition:
+      Glass: 200
+    chemicalComposition:
+      Silicon: 20
+  - type: NewMachineBoard # both fields are required so inheritors /must/ specify
+  # frameTypes: { FrameFoo: MachineBar }
+  # parts:
+  #   FooPart:
+  #     stackFilter: Steel
+  #     defaultEntity: SheetSteel1
+  #     amount: 5
