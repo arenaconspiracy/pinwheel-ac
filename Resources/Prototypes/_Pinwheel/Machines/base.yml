@@ -133,6 +133,7 @@
       Glass: 200
     chemicalComposition:
       Silicon: 20
+  - type: Circuitboard # used for stupid upstream storage filters i cba tweaking. does literally nothing
   - type: NewMachineBoard # both fields are required so inheritors /must/ specify
   # frameTypes: { FrameFoo: MachineBar }
   # parts:

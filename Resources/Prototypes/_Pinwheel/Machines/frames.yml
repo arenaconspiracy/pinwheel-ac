@@ -27,14 +27,15 @@
   - type: Sprite
     sprite: _Pinwheel/Machines/Frames/floor.rsi
     layers:
-      - map: [ "enum.NewMachineFrameVisuals.Body" ]
-        state: empty
+      - state: empty
+        map: [ "enum.NewMachineFrameVisuals.Body" ]
   - type: GenericVisualizer
     visuals:
       enum.NewMachineFrameVisuals.Body:
         enum.NewMachineFrameVisuals.Body:
-          0: { state: empty }
-          1: { state: filled }
+          True: { state: filled }
+          False: { state: empty }
+  - type: Appearance
 
   # function
   - type: ContainerContainer
@@ -43,6 +44,7 @@
       NewMachineFrame_Parts: !type:Container
 
   - type: NewMachineFrame
+    cancelTool: Prying
     completeTool: Screwing
 
   - type: Destructible

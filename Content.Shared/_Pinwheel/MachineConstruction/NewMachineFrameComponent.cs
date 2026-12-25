@@ -27,15 +27,30 @@ public sealed partial class NewMachineFrameComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public ProtoId<TagPrototype> FrameType = default!;
 
+    /// <summary>The machine this frame will construct on completion, as read from the board.</summary>
+    [DataField, AutoNetworkedField]
+    [ViewVariables(VVAccess.ReadOnly)]
+    public EntProtoId? TargetMachine;
+
+    /// <summary>Tool quality used to cancel construction.</summary>
+    [DataField(required: true)]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public ProtoId<ToolQualityPrototype> CancelTool;
+
+    /// <summary>DoAfter length for cancelling construction.</summary>
+    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public TimeSpan CancelTime = TimeSpan.FromSeconds(2);
+
     /// <summary>Tool quality used to complete construction.</summary>
     [DataField(required: true)]
     [ViewVariables(VVAccess.ReadWrite)]
-    public ProtoId<ToolQualityPrototype>? CompleteTool;
+    public ProtoId<ToolQualityPrototype> CompleteTool;
 
     /// <summary>DoAfter length for completing construction.</summary>
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
-    public TimeSpan CompleteTime = TimeSpan.FromSeconds(2);
+    public TimeSpan CompleteTime = TimeSpan.FromSeconds(4);
 
     /// <summary>Parts required for construction, as read from the board.</summary>
     [DataField, AutoNetworkedField]
