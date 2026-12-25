@@ -24,9 +24,9 @@ public sealed partial class MachineConstructionSystem : EntitySystem
     [Dependency] private SharedContainerSystem  _container = default!;
     [Dependency] private SharedDoAfterSystem    _doAfter = default!;
     [Dependency] private SharedPopupSystem      _popup = default!;
+    [Dependency] private SharedStackSystem      _stack = default!;
+    [Dependency] private TagSystem              _tag = default!;
     [Dependency] private SharedToolSystem       _tool = default!;
-
-#region Frame
 
     const string ContainerBoard = (nameof(NewMachineFrameComponent)+"_Board");
     const string ContainerParts = (nameof(NewMachineFrameComponent)+"_Parts");
@@ -53,23 +53,18 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         if (!ent.Comp.HasBoard)
         {
             args.Handled = TryInsertBoard(ent, args.Used, args.User);
-            return; // we don't want to check parts w/o a board
+            return;
         }
 
         if (TryCancel(ent, args.Used, args.User)
             | TryComplete(ent, args.Used, args.User))
-        { /* w/ this order you'll always use a tool before ever inserting it
-           * this is intentional. and tools should never ever be parts in construction anyway */
+        { /* w/ this order you'll always use a tool before ever inserting it,
+           * ergo tools should never be parts in construction. this is intentional */
             args.Handled = true;
             return;
         }
 
-        if (TryInsertPart(ent, args.Used))
-        {
-            args.Handled = true;
-            CheckProgress(ent);
-            return;
-        }
+        args.Handled = TryInsertPart(ent, args.Used, args.User);
     }
 
     [SubscribeLocalEvent]
@@ -98,7 +93,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnFrameCancelDoAfter(
         Entity<NewMachineFrameComponent> frame,
-        ref MachineConstructionCancelDoAfterEvent args)
+        ref MachineFrameCancelDoAfterEvent args)
     {
         if (frame.Comp.ContainerParts.ContainedEntities.Count != 0)
         {
@@ -108,6 +103,14 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             return;
         }
 
+        frame.Comp.PartsProgress = new();
+        frame.Comp.PartsRequired = new();
+        frame.Comp.TargetMachine = null;
+
+        DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));
+        DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsRequired));
+        DirtyField(frame.AsNullable(), nameof(frame.Comp.TargetMachine));
+        
         _container.Remove(
             frame.Comp.ContainerBoard.ContainedEntities[0],
             frame.Comp.ContainerBoard);
@@ -117,7 +120,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnFrameCompleteDoAfter(
         Entity<NewMachineFrameComponent> frame,
-        ref MachineConstructionCompleteDoAfterEvent args)
+        ref MachineFrameCompleteDoAfterEvent args)
     {
         if (frame.Comp.TargetMachine == null
             || !ProtoMan.TryIndex(frame.Comp.TargetMachine, out _))
@@ -142,7 +145,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             EntityManager,
             user,
             frame.Comp.CancelTime,
-            new MachineConstructionCancelDoAfterEvent(),
+            new MachineFrameCancelDoAfterEvent(),
             eventTarget: frame.Owner,
             target: frame.Owner)
             {
@@ -172,7 +175,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             EntityManager,
             user,
             frame.Comp.CompleteTime,
-            new MachineConstructionCompleteDoAfterEvent(),
+            new MachineFrameCompleteDoAfterEvent(),
             eventTarget: frame.Owner,
             target: frame.Owner)
             {
@@ -209,11 +212,14 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
         if (inserted)
         {
-            frame.Comp.PartsRequired = board.Comp.PartsRequired; // can this be done better?
-
+            frame.Comp.PartsRequired = board.Comp.PartsRequired;
             frame.Comp.TargetMachine =
                 board.Comp.FrameTypes[frame.Comp.FrameType];
 
+            foreach (var pair in frame.Comp.PartsRequired)
+                frame.Comp.PartsProgress.Add(pair.Key, 0);
+
+            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));
             DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsRequired));
             DirtyField(frame.AsNullable(), nameof(frame.Comp.TargetMachine));
 
@@ -225,24 +231,64 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
     private bool TryInsertPart(
         Entity<NewMachineFrameComponent> frame,
-        EntityUid part)
+        EntityUid part,
+        EntityUid user)
     {
-        throw new Exception("Not implemented"); // TODO
+        foreach (var pair in frame.Comp.PartsRequired)
+        {
+            int required = pair.Value.Amount - frame.Comp.PartsProgress[pair.Key];
+
+            if (required <= 0)
+            {
+                _popup.PopupCursor(
+                    Loc.GetString("machine-frame-part-enough"),
+                    user);
+                return false;
+            }
+
+            // stack handling
+            /* VITRIFIED
+            if (TryComp(part, out StackComponent? stack))
+            { // i hate how nested this is
+                if (pair.Value.StackFilter is not {} stackF
+                    || stack.StackTypeId == stackF)
+                {
+                    if (_stack.TryUse((part, stack), required))
+                    { // TODO: let it partially progress it
+                        frame.Comp.PartsProgress[pair.Key] += required;
+
+                        var newEnt = _stack.GetOne((part, stack));
+                        _container.Insert(part, frame.Comp.ContainerParts);
+                        // TODO: interaction audio
+                        return true;
+                    }
+                }
+            }
+            */
+
+            // tag handling
+            if (HasComp<TagComponent>(part)
+                || pair.Value.TagFilter is not {} tagF
+                || _tag.HasTag(part, tagF))
+            {
+                frame.Comp.PartsProgress[pair.Key]++;
+                _container.Insert(part, frame.Comp.ContainerParts);
+                // TODO: interaction audio
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private bool CheckProgress(Entity<NewMachineFrameComponent> ent)
     {
         throw new Exception("Not implemented"); // TODO
     }
-
-#endregion Frame
-
-#region Destruction
-#endregion Destruction
 }
 
 [Serializable, NetSerializable]
-public sealed partial class MachineConstructionCancelDoAfterEvent : SimpleDoAfterEvent;
+public sealed partial class MachineFrameCancelDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
-public sealed partial class MachineConstructionCompleteDoAfterEvent : SimpleDoAfterEvent;
+public sealed partial class MachineFrameCompleteDoAfterEvent : SimpleDoAfterEvent;

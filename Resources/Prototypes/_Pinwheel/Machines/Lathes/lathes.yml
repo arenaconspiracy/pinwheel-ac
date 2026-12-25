@@ -73,6 +73,10 @@
         stackFilter: Steel
         defaultEntity: SheetSteel1
         amount: 5
+      Debug:
+        tagFilter: Trash
+        defaultEntity: Error
+        amount: 2
 
 ## Departmental techfabs
 - type: entity

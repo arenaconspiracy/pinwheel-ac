@@ -65,6 +65,8 @@ public sealed partial class NewMachineFrameComponent : Component
     public Dictionary<
         string,
         int> PartsProgress = new();
+
+    // TODO: interactions audio
 }
 
 [Serializable, NetSerializable]
