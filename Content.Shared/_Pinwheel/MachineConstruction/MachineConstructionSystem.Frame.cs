@@ -56,10 +56,11 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             return;
         }
 
+        /* w/ this order you'll always use a tool before ever inserting it,
+         * ergo tools should never be parts in construction. this is intentional */
         if (TryCancel(ent, args.Used, args.User)
             | TryComplete(ent, args.Used, args.User))
-        { /* w/ this order you'll always use a tool before ever inserting it,
-           * ergo tools should never be parts in construction. this is intentional */
+        {
             args.Handled = true;
             return;
         }
@@ -86,7 +87,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
         args.PushMarkup(Loc.GetString(
             "machine-frame-missing-parts",
-            ("parts", "Sample Text")),
+            ("parts", "Sample Text")), // TODO
             priority: 1);
     }
 
@@ -97,8 +98,9 @@ public sealed partial class MachineConstructionSystem : EntitySystem
     {
         if (frame.Comp.ContainerParts.ContainedEntities.Count != 0)
         {
+            // TODO: somehow subtract the progress
             _container.Remove(
-                frame.Comp.ContainerParts.ContainedEntities[0],
+                frame.Comp.ContainerParts.ContainedEntities[0], // TODO: this mispredicts
                 frame.Comp.ContainerParts);
             return;
         }
@@ -123,8 +125,8 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         ref MachineFrameCompleteDoAfterEvent args)
     {
         if (frame.Comp.TargetMachine == null
-            || !ProtoMan.TryIndex(frame.Comp.TargetMachine, out _))
-            return; // silent failure maybe isn't optimal but i don't want to risk throwing in prod
+            || !ProtoMan.Resolve(frame.Comp.TargetMachine, out _))
+            return;
 
         var xform = Transform(frame);
 
@@ -138,27 +140,14 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         EntityUid used,
         EntityUid user)
     {
-        if (!_tool.HasQuality(used, frame.Comp.CancelTool))
-            return false;
-
-        var doAfter = new DoAfterArgs(
-            EntityManager,
+        return _tool.UseTool(
+            used,
             user,
-            frame.Comp.CancelTime,
-            new MachineFrameCancelDoAfterEvent(),
-            eventTarget: frame.Owner,
-            target: frame.Owner)
-            {
-                BreakOnHandChange = true,
-                BreakOnDropItem = true,
-                BreakOnMove = true,
-                BreakOnWeightlessMove = true,
-                NeedHand = true,
-                RequireCanInteract = true
-            };
-
-        _doAfter.TryStartDoAfter(doAfter);
-        return true;
+            frame,
+            frame.Comp.CancelTime.Seconds,
+            [frame.Comp.CancelTool],
+            new MachineFrameCancelDoAfterEvent()
+            );
     }
 
     private bool TryComplete(
@@ -166,29 +155,16 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         EntityUid used,
         EntityUid user)
     {
-        if (!_tool.HasQuality(used, frame.Comp.CompleteTool))
-            return false;
-
         // TODO: progress checks
 
-        var doAfter = new DoAfterArgs(
-            EntityManager,
+        return _tool.UseTool(
+            used,
             user,
-            frame.Comp.CompleteTime,
-            new MachineFrameCompleteDoAfterEvent(),
-            eventTarget: frame.Owner,
-            target: frame.Owner)
-            {
-                BreakOnHandChange = true,
-                BreakOnDropItem = true,
-                BreakOnMove = true,
-                BreakOnWeightlessMove = true,
-                NeedHand = true,
-                RequireCanInteract = true
-            };
-
-        _doAfter.TryStartDoAfter(doAfter);
-        return true;
+            frame,
+            frame.Comp.CompleteTime.Seconds,
+            [frame.Comp.CompleteTool],
+            new MachineFrameCancelDoAfterEvent()
+            );
     }
 
     private bool TryInsertBoard(
@@ -196,7 +172,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         Entity<NewMachineBoardComponent?> board,
         EntityUid user)
     {
-        if (!Resolve(board, ref board.Comp))
+        if (!Resolve(board, ref board.Comp, false))
             return false;
 
         if (!board.Comp.FrameTypes.ContainsKey(
@@ -236,46 +212,35 @@ public sealed partial class MachineConstructionSystem : EntitySystem
     {
         foreach (var pair in frame.Comp.PartsRequired)
         {
-            int required = pair.Value.Amount - frame.Comp.PartsProgress[pair.Key];
+            bool fit = false;
 
-            if (required <= 0)
+            // stack handling
+            // TODO
+
+            // tag handling
+            if (HasComp<TagComponent>(part)
+                && pair.Value.TagFilter is not null)
+                fit = _tag.HasTag(part, pair.Value.TagFilter.Value);
+
+
+            if (!fit)
+                continue;
+
+            if (pair.Value.Amount <= frame.Comp.PartsProgress[pair.Key])
             {
                 _popup.PopupCursor(
                     Loc.GetString("machine-frame-part-enough"),
                     user);
-                return false;
+                continue;
             }
 
-            // stack handling
-            /* VITRIFIED
-            if (TryComp(part, out StackComponent? stack))
-            { // i hate how nested this is
-                if (pair.Value.StackFilter is not {} stackF
-                    || stack.StackTypeId == stackF)
-                {
-                    if (_stack.TryUse((part, stack), required))
-                    { // TODO: let it partially progress it
-                        frame.Comp.PartsProgress[pair.Key] += required;
+            _container.Insert(part, frame.Comp.ContainerParts);
 
-                        var newEnt = _stack.GetOne((part, stack));
-                        _container.Insert(part, frame.Comp.ContainerParts);
-                        // TODO: interaction audio
-                        return true;
-                    }
-                }
-            }
-            */
+            frame.Comp.PartsProgress[pair.Key]++;
+            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));
+            // TODO: interaction audio
 
-            // tag handling
-            if (HasComp<TagComponent>(part)
-                || pair.Value.TagFilter is not {} tagF
-                || _tag.HasTag(part, tagF))
-            {
-                frame.Comp.PartsProgress[pair.Key]++;
-                _container.Insert(part, frame.Comp.ContainerParts);
-                // TODO: interaction audio
-                return true;
-            }
+            return true;
         }
 
         return false;
