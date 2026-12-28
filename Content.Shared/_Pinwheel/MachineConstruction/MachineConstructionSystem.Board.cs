@@ -18,7 +18,7 @@ public sealed partial class MachineConstructionSystem
         }
 
         args.PushMarkup(Loc.GetString(
-            "machine-board-requires",
+            "machine-board-ex-requires",
             ("parts", partList)),
             priority: 1);
     }

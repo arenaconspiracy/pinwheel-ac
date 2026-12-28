@@ -65,14 +65,14 @@
   components:
   - type: NewMachineBoard
     partsRequired:
-      Manip:
-        stackFilter: Manipulator
-        defaultEntity: MicroManipulatorStockPart
-        amount: 5
-      Steel:
-        stackFilter: Steel
-        defaultEntity: SheetSteel1
-        amount: 5
+    # Manip:
+    #   stackFilter: Manipulator
+    #   defaultEntity: MicroManipulatorStockPart
+    #   amount: 5
+    # Steel:
+    #   stackFilter: Steel
+    #   defaultEntity: SheetSteel1
+    #   amount: 5
       Debug:
         tagFilter: Trash
         defaultEntity: Error

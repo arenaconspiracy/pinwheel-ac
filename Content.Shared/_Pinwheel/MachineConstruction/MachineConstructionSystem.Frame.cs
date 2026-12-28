@@ -56,7 +56,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             return;
         }
 
-        /* w/ this order you'll always use a tool before ever inserting it,
+        /* w/ this order you always use the relevant tool before ever inserting it,
          * ergo tools should never be parts in construction. this is intentional */
         if (TryCancel(ent, args.Used, args.User)
             | TryComplete(ent, args.Used, args.User))
@@ -75,18 +75,18 @@ public sealed partial class MachineConstructionSystem : EntitySystem
     {
         if (!ent.Comp.HasBoard)
         {
-            args.PushMarkup(Loc.GetString("machine-frame-no-board"));
+            args.PushMarkup(Loc.GetString("machine-frame-ex-no-board"));
             return;
         }
 
         var meta = MetaData(ent.Comp.ContainerBoard.ContainedEntities[0]);
         args.PushMarkup(Loc.GetString(
-            "machine-frame-held-board",
+            "machine-frame-ex-held-board",
             ("board", meta.EntityName)),
             priority: 2);
 
         args.PushMarkup(Loc.GetString(
-            "machine-frame-missing-parts",
+            "machine-frame-ex-missing-parts",
             ("parts", "Sample Text")), // TODO
             priority: 1);
     }
@@ -96,12 +96,15 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         Entity<NewMachineFrameComponent> frame,
         ref MachineFrameCancelDoAfterEvent args)
     {
+        if (args.Cancelled)
+            return;
+
         if (frame.Comp.ContainerParts.ContainedEntities.Count != 0)
         {
-            // TODO: somehow subtract the progress
             _container.Remove(
                 frame.Comp.ContainerParts.ContainedEntities[0], // TODO: this mispredicts
                 frame.Comp.ContainerParts);
+            VerifyProgress(frame);
             return;
         }
 
@@ -124,6 +127,9 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         Entity<NewMachineFrameComponent> frame,
         ref MachineFrameCompleteDoAfterEvent args)
     {
+        if (args.Cancelled)
+            return;
+
         if (frame.Comp.TargetMachine == null
             || !ProtoMan.Resolve(frame.Comp.TargetMachine, out _))
             return;
@@ -155,7 +161,16 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         EntityUid used,
         EntityUid user)
     {
-        // TODO: progress checks
+        if (!_tool.HasQuality(used, frame.Comp.CompleteTool))
+            return false;
+
+        if (!CheckProgress(frame))
+        {
+            _popup.PopupCursor(
+                Loc.GetString("machine-frame-pop-not-finished"),
+                user);
+            return false;
+        }
 
         return _tool.UseTool(
             used,
@@ -163,7 +178,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             frame,
             frame.Comp.CompleteTime.Seconds,
             [frame.Comp.CompleteTool],
-            new MachineFrameCancelDoAfterEvent()
+            new MachineFrameCompleteDoAfterEvent()
             );
     }
 
@@ -179,7 +194,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             frame.Comp.FrameType))
         {
             _popup.PopupCursor(
-                Loc.GetString("machine-board-doesnt-fit"),
+                Loc.GetString("machine-board-pop-doesnt-fit"),
                 user);
             return false;
         }
@@ -222,22 +237,23 @@ public sealed partial class MachineConstructionSystem : EntitySystem
                 && pair.Value.TagFilter is not null)
                 fit = _tag.HasTag(part, pair.Value.TagFilter.Value);
 
-
             if (!fit)
                 continue;
 
             if (pair.Value.Amount <= frame.Comp.PartsProgress[pair.Key])
             {
                 _popup.PopupCursor(
-                    Loc.GetString("machine-frame-part-enough"),
+                    Loc.GetString("machine-frame-pop-part-enough"),
                     user);
                 continue;
             }
 
+            // this only works w/ tag ents. TODO figure something out for splitting stacks
             _container.Insert(part, frame.Comp.ContainerParts);
 
-            frame.Comp.PartsProgress[pair.Key]++;
-            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));
+            VerifyProgress(frame);
+            /*frame.Comp.PartsProgress[pair.Key]++;
+            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));*/
             // TODO: interaction audio
 
             return true;
@@ -246,9 +262,52 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         return false;
     }
 
-    private bool CheckProgress(Entity<NewMachineFrameComponent> ent)
+    private bool CheckProgress(Entity<NewMachineFrameComponent> frame)
     {
-        throw new Exception("Not implemented"); // TODO
+        bool matched = true;
+
+        foreach (var pair in frame.Comp.PartsRequired)
+            if (pair.Value.Amount != frame.Comp.PartsProgress[pair.Key])
+                matched = false;
+
+        return matched;
+    }
+
+    /// <remarks>Writing this tangibly hurt my self esteem.</remarks>
+    private void VerifyProgress(Entity<NewMachineFrameComponent> frame)
+    { // TODO: this method is a trainwreck
+        Dictionary<string,int> newProgress = new();
+
+        // TODO: AHHHHHHHHHHHH!!!!!!! AHHHHHHHHHHHHHHHHHHHHHHHHHHH!!!!!!!!!
+        foreach (var old in frame.Comp.PartsProgress)
+            newProgress.Add(old.Key, 0);
+
+        foreach (var part in frame.Comp.ContainerParts.ContainedEntities)
+        { // TODO: nested foreach awful
+            foreach (var pair in frame.Comp.PartsRequired)
+            { // TODO: i hate the amount of nesting here
+                // stack handling
+                if (TryComp<StackComponent>(part, out var stack)
+                    && pair.Value.StackFilter is not null)
+                    if (stack.StackTypeId == pair.Value.StackFilter)
+                    {
+                        newProgress[pair.Key] += stack.Count;
+                        continue;
+                    }
+
+                // tag handling
+                if (HasComp<TagComponent>(part)
+                    && pair.Value.TagFilter is not null)
+                    if (_tag.HasTag(part, pair.Value.TagFilter.Value))
+                    {
+                        newProgress[pair.Key] += 1;
+                        continue;
+                    }
+            }
+        }
+
+        frame.Comp.PartsProgress = newProgress;
+        DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));
     }
 }
 

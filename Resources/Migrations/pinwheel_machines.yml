@@ -1,96 +1,102 @@
 ## cargo
-CargoMailTeleporter: MachineMailbox
+CargoMailTeleporter:                    MachineMailbox
 
-ComputerSalvageJobBoard: null
-SalvageJobBoardComputerCircuitboard: null
+ComputerSalvageJobBoard:                null
+SalvageJobBoardComputerCircuitboard:    null
 
-ComputerSalvageExpedition: null
+ComputerSalvageExpedition:              null
 SalvageExpeditionsComputerCircuitboard: null
 
-SalvageLocator: null
-SalvageMagnet: null
-SalvageMagnetMachineCiruitboard: null
+SalvageLocator:                         null
+SalvageMagnet:                          null
+SalvageMagnetMachineCiruitboard:        null
 
 ## engineering
-GravityGenerator: MachineGravityGenerator
-GravityGeneratorMini: MachineGravityGeneratorMini
+GravityGenerator:                       MachineGravityGenerator
+GravityGeneratorMini:                   MachineGravityGeneratorMini
+
+## frames
+#MachineFrameDestroyed: ?? # TODO
+UnfinishedMachineFrame: MachineFrameFloor
+MachineFrame:           MachineFrameFloor
+#DisposalMachineFrame:  ?? # TODO
 
 ## lathes
-Biogenerator: MachineLatheBiogenerator
-CutterMachine: MachineLatheCutter
+Biogenerator:      MachineLatheBiogenerator
+CutterMachine:     MachineLatheCutter
 ExosuitFabricator: MachineLatheRobotics
-MedicalTechFab: MachineLatheMedical
-Protolathe: MachineLatheScience
-SecurityTechFab: MachineLatheSecurity
-UniformPrinter: MachineLatheUniform
-AmmoTechFab: null
+MedicalTechFab:    MachineLatheMedical
+Protolathe:        MachineLatheScience
+SecurityTechFab:   MachineLatheSecurity
+UniformPrinter:    MachineLatheUniform
+AmmoTechFab:       null
 
-Autolathe: null
-AutolatheMachineCircuitboard: null
+Autolathe:                           null
+AutolatheMachineCircuitboard:        null
 
-CircuitImprinter: null
+CircuitImprinter:                    null
 CircuitImprinterMachineCircuitboard: null
 
-AutolatheHyperConvection: null
-Biofabricator: null
-OreProcessor: null
-OreProcessorIndustrial: null
-ProtolatheHyperConvection: null
-Sheetifier: null
+AutolatheHyperConvection:            null
+Biofabricator:                       null
+OreProcessor:                        null
+OreProcessorIndustrial:              null
+ProtolatheHyperConvection:           null
+Sheetifier:                          null
 
-CircuitImprinterHyperConvection: null
-MachineFlatpacker: null
-ProtolatheMachineCircuitboard: null
+CircuitImprinterHyperConvection:     null
+MachineFlatpacker:                   null
+ProtolatheMachineCircuitboard:       null
 
 ## medical
-CrewMonitoringServer: MachineServerCrewmonitor
+CrewMonitoringServer:                    MachineServerCrewmonitor
 CrewMonitoringServerMachineCircuitboard: null
-CrewMonitoringServerFlatpack: null
+CrewMonitoringServerFlatpack:            null
 
 DiseaseDiagnoser: null
-Vaccinator: null
+Vaccinator:       null
 
-BiomassReclaimer: null
-CloningPod: null
+BiomassReclaimer:       null
+CloningPod:             null
 ComputerCloningConsole: null
-MedicalScanner: null
+MedicalScanner:         null
 
 ## science
-ResearchAndDevelopmentServer: null
+ResearchAndDevelopmentServer:                    null
 ResearchAndDevelopmentServerMachineCircuitboard: null
 
 ComputerResearchAndDevelopment: null
-ResearchComputerCircuitboard: null
+ResearchComputerCircuitboard:   null
 
 ComputerTechnologyDiskTerminal: null
-TechDiskComputerBoard: null
+TechDiskComputerBoard:          null
 
-MachineArtifactAnalyzer: MachineArtifactDestroyer
+MachineArtifactAnalyzer:             MachineArtifactDestroyer
 ArtifactAnalyzerMachineCircuitboard: BoardArtifactDestroyer
-ComputerAnalysisConsole: ComputerArtifactDestroyer
-AnalysisComputerCircuitboard: BoardComputerArtifactDestroyer
-NodeScanner: DeviceAlienScanner
+ComputerAnalysisConsole:             ComputerArtifactDestroyer
+AnalysisComputerCircuitboard:        BoardComputerArtifactDestroyer
+NodeScanner:                         DeviceAlienScanner
 
-CrateArtifactContainer: null
+CrateArtifactContainer:    null
 HandheldArtifactContainer: null
-ArtifactFragment1: null
+ArtifactFragment1:         null
 
-ResearchDisk: null # not actually machines but i don't want to make these their own file 
-ResearchDisk5000: null
+ResearchDisk:      null # not actually machines but i don't want to make these their own file 
+ResearchDisk5000:  null
 ResearchDisk10000: null
 ResearchDiskDebug: null
 
-TechnologyDisk: null
-TechnologyDiskT1: null
-TechnologyDiskT2: null
-TechnologyDiskT3: null
-TechnologyDiskArsenal: null
+TechnologyDisk:                 null
+TechnologyDiskT1:               null
+TechnologyDiskT2:               null
+TechnologyDiskT3:               null
+TechnologyDiskArsenal:          null
 TechnologyDiskCivilianServices: null
-TechnologyDiskExperimental: null
-TechnologyDiskIndustrial: null
-TechnologyDiskRare: null
+TechnologyDiskExperimental:     null
+TechnologyDiskIndustrial:       null
+TechnologyDiskRare:             null
 
 ## wizard
-VendingMachineMagivend: null
+VendingMachineMagivend:          null
 WizardCommsComputerCircuitBoard: null
-WizardComputerComms: null
+WizardComputerComms:             null
