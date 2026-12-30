@@ -2,6 +2,7 @@ using Content.Shared.Hands.Components;
 using JetBrains.Annotations;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using System.Diagnostics.CodeAnalysis; // Pinwheel
 
 namespace Content.Shared.Stacks;
 
@@ -422,6 +423,34 @@ public abstract partial class SharedStackSystem
     {
         return GetMaxCount(component) - component.Count;
     }
+
+    // Pinwheel-stt
+    /// <summary>
+    /// Spawns a new entity and moves an amount to it from the stack.
+    /// Moves nothing if amount is greater than ent's stack count.
+    /// </summary>
+    /// <param name="ent">Entity to split in a new stack.</param>
+    /// <param name="amount">How much to move to the new entity.</param>
+    /// <param name="spawnPosition">Where to spawn the new stack.</param>
+    /// <param name="stack">The freshly spawned stack.</param>
+    /// <returns>Whether or not the split succeeds.</returns>
+    /// <remarks>Made out of incredible contempt for the awful API Stack() is.</remarks>
+    [PublicAPI]
+    public virtual bool TrySplit(
+        Entity<StackComponent?> ent,
+        int amount,
+        EntityCoordinates spawnPosition,
+        [NotNullWhen(true)]
+        out EntityUid? stack)
+    {
+        stack = Split(ent, amount, spawnPosition);
+
+        if (stack == null)
+            return false;
+
+        return true;
+    }
+    // Pinwheel-end
 
     #endregion
 }

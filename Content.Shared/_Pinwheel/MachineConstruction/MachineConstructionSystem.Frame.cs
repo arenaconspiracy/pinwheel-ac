@@ -220,27 +220,46 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         return inserted;
     }
 
+    /// <remarks>This method is too big and too nested for its own good.</remarks>
     private bool TryInsertPart(
         Entity<NewMachineFrameComponent> frame,
         EntityUid part,
         EntityUid user)
     {
+        var xform = Transform(frame);
+
         foreach (var pair in frame.Comp.PartsRequired)
         {
-            bool fit = false;
+            EntityUid? fit = null;
+            int required = pair.Value.Amount - frame.Comp.PartsProgress[pair.Key];
 
-            // stack handling
-            // TODO
+            if (TryComp<StackComponent>(part, out var stack)
+                && pair.Value.StackFilter is not null)
+            {
+                if (stack.StackTypeId == pair.Value.StackFilter)
+                {
+                    int amount = (required > stack.Count) ?
+                        stack.Count :
+                        required; // genuinely what the fuck am i doing
 
-            // tag handling
+                    if (_stack.TrySplit(
+                        (part, stack),
+                        amount,
+                        xform.Coordinates,
+                        out var split))
+                        fit = split;
+                }
+            }
+
             if (HasComp<TagComponent>(part)
                 && pair.Value.TagFilter is not null)
-                fit = _tag.HasTag(part, pair.Value.TagFilter.Value);
+                if (_tag.HasTag(part, pair.Value.TagFilter.Value))
+                    fit = part;
 
-            if (!fit)
+            if (fit == null)
                 continue;
 
-            if (pair.Value.Amount <= frame.Comp.PartsProgress[pair.Key])
+            if (required <= 0)
             {
                 _popup.PopupCursor(
                     Loc.GetString("machine-frame-pop-part-enough"),
@@ -248,12 +267,10 @@ public sealed partial class MachineConstructionSystem : EntitySystem
                 continue;
             }
 
-            // this only works w/ tag ents. TODO figure something out for splitting stacks
-            _container.Insert(part, frame.Comp.ContainerParts);
-
+            _container.Insert(
+                fit.Value,
+                frame.Comp.ContainerParts);
             VerifyProgress(frame);
-            /*frame.Comp.PartsProgress[pair.Key]++;
-            DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));*/
             // TODO: interaction audio
 
             return true;
