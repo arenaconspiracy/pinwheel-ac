@@ -18,7 +18,7 @@ public sealed partial class ClientLightFixtureSystem : LightFixtureSystem
         base.UpdateLightGlow(ent);
 
         var data = new PrototypeLayerData
-        {
+        { // TODO: this doesn't work
             Shader = ent.Comp.StatusGlowing ? "" : UnshadedShader,
         };
 

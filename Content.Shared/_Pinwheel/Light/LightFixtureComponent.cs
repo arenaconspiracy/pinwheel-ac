@@ -11,7 +11,8 @@ namespace Content.Shared._Pinwheel.Light;
 /// Attenuates properties from <see cref="NewLightBulbComponent"/>
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-[AutoGenerateComponentState, AutoGenerateComponentPause]
+[AutoGenerateComponentState(fieldDeltas: true)]
+[AutoGenerateComponentPause]
 [Access(typeof(LightFixtureSystem))]
 public sealed partial class LightFixtureComponent : Component
 {

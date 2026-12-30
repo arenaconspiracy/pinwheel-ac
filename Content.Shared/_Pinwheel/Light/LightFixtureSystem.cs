@@ -43,16 +43,16 @@ public abstract partial class LightFixtureSystem : EntitySystem
         Entity<LightFixtureComponent> ent,
         ref PowerChangedEvent args)
     {
-        var metadata = MetaData(ent);
+        var meta = MetaData(ent);
 
-        if (metadata.EntityPaused || TerminatingOrDeleted(ent, metadata))
+        if (meta.EntityPaused || TerminatingOrDeleted(ent, meta))
             return;
 
         if (ent.Comp.StatusDestroyed)
             return;
 
         ent.Comp.StatusGlowing = args.Powered && ent.Comp.StatusEnabled;
-        Dirty(ent); // TODO: DirtyField StatusGlowing
+        DirtyField(ent.AsNullable(), nameof(ent.Comp.StatusGlowing));
 
         UpdateLightGlow(ent);
     }
@@ -73,30 +73,41 @@ public abstract partial class LightFixtureSystem : EntitySystem
         if (!_light.TryGetLight(ent.Owner, out var light))
             return;
 
+        // LightSystem API dirties the light w/ each call but there's not really a way around it
         _light.SetColor(ent.Owner,
             (ent.Comp.BulbColor * ent.Comp.FactorColor), light);
         _light.SetEnergy(ent.Owner,
             (ent.Comp.BulbEnergy * ent.Comp.FactorEnergy), light);
         _light.SetRadius(ent.Owner,
             (ent.Comp.BulbRadius * ent.Comp.FactorRadius), light);
-
-        Dirty(ent.Owner, light);
     }
 
     protected virtual void ReadBulbProperties(
         Entity<LightFixtureComponent> ent,
         NewLightBulbComponent bulb)
-    {
-        ent.Comp.BulbColor = bulb.LightColor;
-        ent.Comp.BulbEnergy = bulb.LightEnergy;
-        ent.Comp.BulbRadius = bulb.LightRadius;
+    { // we check != every time so we don't dirty redundantly
+        if (ent.Comp.BulbColor != bulb.LightColor)
+        {
+            ent.Comp.BulbColor = bulb.LightColor;
+            DirtyField(ent.AsNullable(), nameof(ent.Comp.BulbColor));
+        }
 
-        Dirty(ent); // TODO: this should only dirty the bulb fields
+        if (ent.Comp.BulbEnergy != bulb.LightEnergy)
+        {
+            ent.Comp.BulbEnergy = bulb.LightEnergy;
+            DirtyField(ent.AsNullable(), nameof(ent.Comp.BulbEnergy));
+        }
+
+        if (ent.Comp.BulbRadius != bulb.LightRadius)
+        {
+            ent.Comp.BulbRadius = bulb.LightRadius;
+            DirtyField(ent.AsNullable(), nameof(ent.Comp.BulbRadius));
+        }
     }
 
     private void ReadFromContainer(
         Entity<LightFixtureComponent> ent)
-    { // i hate this method
+    {
         if (ent.Comp.LightContainer is null
             || ent.Comp.LightContainer.ContainedEntity is null)
             return;
