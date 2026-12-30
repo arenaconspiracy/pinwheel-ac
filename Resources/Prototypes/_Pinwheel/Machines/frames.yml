@@ -12,6 +12,9 @@
 # MachineFrameTable
 # MachineFrameWall
 
+# MachineFrameInsertBoard
+# MachineFrameInsertPart
+
 - type: entity
   abstract: true
   parent:
@@ -46,6 +49,10 @@
   - type: NewMachineFrame
     cancelTool: Prying
     completeTool: Screwing
+    soundInsertBoard:
+      collection: MachineFrameInsertBoard
+    soundInsertPart:
+      collection: MachineFrameInsertPart
 
   - type: Destructible
     thresholds:
@@ -93,3 +100,13 @@
   - type: NewMachineFrame
     frameType: FrameWall
   - type: RequireProjectileTarget # this is kind of yucky but we don't want destroyed frames to take further damage from gunfire
+
+- type: soundCollection
+  id: MachineFrameInsertBoard
+  files:
+  - /Audio/Weapons/click.ogg
+
+- type: soundCollection
+  id: MachineFrameInsertPart
+  files:
+  - /Audio/Weapons/click.ogg

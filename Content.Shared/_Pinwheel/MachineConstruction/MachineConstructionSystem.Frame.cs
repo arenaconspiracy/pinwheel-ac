@@ -5,7 +5,9 @@ using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Tools.Systems;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
+using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -21,8 +23,10 @@ namespace Content.Shared._Pinwheel.MachineConstruction;
 public sealed partial class MachineConstructionSystem : EntitySystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAudioSystem      _audio = default!;
     [Dependency] private SharedContainerSystem  _container = default!;
     [Dependency] private SharedDoAfterSystem    _doAfter = default!;
+    [Dependency] private INetManager            _net = default!; // band-aid
     [Dependency] private SharedPopupSystem      _popup = default!;
     [Dependency] private SharedStackSystem      _stack = default!;
     [Dependency] private TagSystem              _tag = default!;
@@ -215,6 +219,12 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             DirtyField(frame.AsNullable(), nameof(frame.Comp.TargetMachine));
 
             _appearance.SetData(frame, NewMachineFrameVisuals.Body, true);
+
+            _audio.PlayPredicted(
+                frame.Comp.SoundInsertBoard,
+                frame,
+                user,
+                frame.Comp.SoundInsertBoard.Params);
         }
 
         return inserted;
@@ -267,11 +277,22 @@ public sealed partial class MachineConstructionSystem : EntitySystem
                 continue;
             }
 
+
             _container.Insert(
                 fit.Value,
                 frame.Comp.ContainerParts);
+
+            /* TODO: because StackSystem.Split does nothing on the client,
+             * the stack insertion logic never runs on the client
+             * so either it only plays sounds only on insertion by tag
+             * or it dupes audio in a mispredict. that or we do this */
+            if (_net.IsServer)
+                _audio.PlayPvs(
+                    frame.Comp.SoundInsertPart,
+                    frame,
+                    frame.Comp.SoundInsertPart.Params);
+
             VerifyProgress(frame);
-            // TODO: interaction audio
 
             return true;
         }
@@ -303,7 +324,6 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         { // TODO: nested foreach awful
             foreach (var pair in frame.Comp.PartsRequired)
             { // TODO: i hate the amount of nesting here
-                // stack handling
                 if (TryComp<StackComponent>(part, out var stack)
                     && pair.Value.StackFilter is not null)
                     if (stack.StackTypeId == pair.Value.StackFilter)
@@ -312,7 +332,6 @@ public sealed partial class MachineConstructionSystem : EntitySystem
                         continue;
                     }
 
-                // tag handling
                 if (HasComp<TagComponent>(part)
                     && pair.Value.TagFilter is not null)
                     if (_tag.HasTag(part, pair.Value.TagFilter.Value))

@@ -1,6 +1,7 @@
 using Content.Shared.Stacks;
 using Content.Shared.Tag;
 using Content.Shared.Tools;
+using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -66,7 +67,16 @@ public sealed partial class NewMachineFrameComponent : Component
         string,
         int> PartsProgress = new();
 
-    // TODO: interactions audio
+    /// <summary>Sound to play when insering the board.</summary>
+    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public SoundSpecifier SoundInsertBoard;
+
+    /// <summary>Sound to play when insering a part.</summary>
+    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public SoundSpecifier SoundInsertPart;
+    
 }
 
 [Serializable, NetSerializable]
