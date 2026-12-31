@@ -79,7 +79,7 @@ PoweredStrobeLightPolice:   null
 PoweredStrobeLightSiren:    null
 PoweredStrobeLightEpsilon:  null
 
-EmergencyLight: null # TODO
+EmergencyLight:             StructureLightEmergency
 
 LightBulbBroken: null # TODO
 LightTubeBroken: null # TODO

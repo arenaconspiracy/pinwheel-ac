@@ -25,11 +25,6 @@ public sealed partial class LightFixtureComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public bool StatusDestroyed = false;
 
-    ///<summary>Is this fixture enabled e.g. by a light switch.</summary>
-    [DataField, AutoNetworkedField]
-    [ViewVariables(VVAccess.ReadWrite)]
-    public bool StatusEnabled = true;
-
     ///<summary>Is this fixture meant to be glowing.</summary>
     [DataField, AutoNetworkedField]
     [ViewVariables(VVAccess.ReadOnly)]
