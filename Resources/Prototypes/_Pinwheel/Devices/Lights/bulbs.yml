@@ -48,9 +48,9 @@
   components:
   # visual
   - type: Sprite
-    sprite: Objects/Power/light_bulb.rsi # TODO: move to _Pinwheel?
+    sprite: _Pinwheel/Devices/Lights/bulb.rsi
     layers:
-    - map: [ enum.LightBulbVisualLayers.Base ]
+    - map: [ enum.NewLightBulbVisuals.Bulb ]
       state: normal
   - type: Appearance
 
@@ -129,6 +129,8 @@
   id: BaseLightTube
   name: light tube
   components:
+  - type: Sprite
+    sprite: _Pinwheel/Devices/Lights/tube.rsi
   - type: Tag
     tags:
     - LightTube

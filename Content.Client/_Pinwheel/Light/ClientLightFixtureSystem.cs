@@ -13,6 +13,17 @@ public sealed partial class ClientLightFixtureSystem : LightFixtureSystem
 
     private static readonly ProtoId<ShaderPrototype>? UnshadedShader = "unshaded";
 
+    [SubscribeLocalEvent]
+    private void OnBulbCompInit(
+        Entity<NewLightBulbComponent> ent,
+        ref ComponentInit args)
+    {
+        _sprite.LayerSetColor(
+            ent.Owner,
+            NewLightBulbVisuals.Bulb,
+            ent.Comp.LightColor);
+    }
+
     protected override void UpdateLightGlow(
         Entity<LightFixtureComponent> ent)
     {
@@ -23,7 +34,10 @@ public sealed partial class ClientLightFixtureSystem : LightFixtureSystem
             Shader = ent.Comp.StatusGlowing ? UnshadedShader : "",
         };
 
-        _sprite.LayerSetData(ent.Owner, LightFixtureVisuals.Bulb, data);
+        _sprite.LayerSetData(
+            ent.Owner,
+            LightFixtureVisuals.Bulb,
+            data);
     }
 
     protected override void UpdateLightProperties(
@@ -31,7 +45,9 @@ public sealed partial class ClientLightFixtureSystem : LightFixtureSystem
     {
         base.UpdateLightProperties(ent);
 
-        _sprite.LayerSetColor(ent.Owner, LightFixtureVisuals.Bulb,
+        _sprite.LayerSetColor(
+            ent.Owner,
+            LightFixtureVisuals.Bulb,
             (ent.Comp.BulbColor * ent.Comp.FactorColor));
     }
 }

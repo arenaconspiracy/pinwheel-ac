@@ -1,3 +1,5 @@
+using Robust.Shared.Serialization;
+
 namespace Content.Shared._Pinwheel.Light;
 
 /// <summary>
@@ -38,4 +40,10 @@ public enum BulbIssue
     None,
     Broken,
     Burned // functionally identical to previous
+}
+
+[Serializable, NetSerializable]
+public enum NewLightBulbVisuals
+{
+    Bulb,
 }
