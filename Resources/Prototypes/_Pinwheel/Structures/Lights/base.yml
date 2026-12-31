@@ -76,6 +76,9 @@
   - type: LightFixture
     soundGlow:
       collection: LightFixtureGlow
+      params:
+        volume: -6
+        range: 4
 
   - type: ContainerContainer
     containers:
