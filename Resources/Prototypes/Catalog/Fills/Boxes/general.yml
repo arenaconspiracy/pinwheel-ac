@@ -70,13 +70,13 @@
     - 0,0,5,3
     whitelist:
       components:
-      - LightBulb
+      - NewLightBulb
   - type: EntityTableContainerFill
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: LightTubeCrystalRed
-        - id: LightTubeCrystalGreen
+        - id: LightTubeColoredRed
+        - id: LightTubeColoredGreen
         rolls: 6 # Rolls instead of amounts to alternate.
 
 - type: entity

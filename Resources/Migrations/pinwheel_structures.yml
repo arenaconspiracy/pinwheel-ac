@@ -1,6 +1,89 @@
 # TODO: MapLoader fucking hates you and errors out if a noRot entity is serialized w/ rotation
 # until that is somehow mitigated this needs to wait
 
+## lights
+# bulbs
+LightBulb:              LightBulbIncandescent
+DimLightBulb:           LightBulbDim
+LedLightBulb:           LightBulbLed
+ServiceLightBulb:       null
+WarmLightBulb:          LightBulbWarm
+
+LightBulbCrystalBlack:  LightBulbColoredBlack
+LightBulbCrystalBlue:   LightBulbColoredBlue
+LightBulbCrystalCyan:   LightBulbColoredCyan
+LightBulbCrystalGreen:  LightBulbColoredGreen
+LightBulbCrystalOrange: LightBulbColoredOrange
+LightBulbCrystalPink:   LightBulbColoredPink
+LightBulbCrystalRed:    LightBulbColoredRed
+LightBulbCrystalYellow: LightBulbColoredYellow
+
+LightTube:              LightTubeFluorescent
+LedLightTube:           LightTubeLed
+
+LightTubeCrystalBlack:  LightTubeColoredBlack
+LightTubeCrystalBlue:   LightTubeColoredBlue
+LightTubeCrystalCyan:   LightTubeColoredCyan
+LightTubeCrystalGreen:  LightTubeColoredGreen
+LightTubeCrystalOrange: LightTubeColoredOrange
+LightTubeCrystalPink:   LightTubeColoredPink
+LightTubeCrystalRed:    LightTubeColoredRed
+LightTubeCrystalYellow: LightTubeColoredYellow
+
+# fixtures
+LightPostSmall:             StructureLightFloorTubeFluorescent
+PoweredLightPostSmallEmpty: StructureLightFloorTubeEmpty
+PoweredLightPostSmall:      StructureLightFloorTubeFluorescent
+PoweredLEDLightPostSmall:   StructureLightFloorTubeLed
+
+AlwaysPoweredWallLight:     StructureLightWallTubeFluorescent
+AlwaysPoweredLightLED:      StructureLightWallTubeLed
+AlwaysPoweredLightExterior: StructureLightWallTubeExterior
+AlwaysPoweredLightSodium:   StructureLightWallTubeSodium
+
+Poweredlight:               StructureLightWallTubeFluorescent
+PoweredlightEmpty:          StructureLightWallTubeEmpty
+PoweredlightExterior:       StructureLightWallTubeExterior
+PoweredlightLED:            StructureLightWallTubeLed
+PoweredlightSodium:         StructureLightWallTubeSodium
+
+SmallLight:                 StructureLightWallBulbIncandescent
+
+PoweredSmallLight:          StructureLightWallBulbIncandescent
+PoweredSmallLightEmpty:     StructureLightWallBulbEmpty
+PoweredDimSmallLight:       StructureLightWallBulbDim
+PoweredLEDSmallLight:       StructureLightWallBulbLed
+PoweredWarmSmallLight:      StructureLightWallBulbWarm
+
+PoweredlightBlack:          StructureLightWallBulbBlack
+PoweredlightBlue:           StructureLightWallBulbBlue
+PoweredlightCyan:           StructureLightWallBulbCyan
+PoweredlightGreen:          StructureLightWallBulbGreen
+PoweredlightOrange:         StructureLightWallBulbOrange
+PoweredlightRed:            StructureLightWallBulbRed
+PoweredlightPink:           StructureLightWallBulbPink
+PoweredlightYellow:         StructureLightWallBulbYellow
+
+AlwaysPoweredlightBlack:    StructureLightWallBulbBlack
+AlwaysPoweredlightBlue:     StructureLightWallBulbBlue
+AlwaysPoweredlightCyan:     StructureLightWallBulbCyan
+AlwaysPoweredlightGreen:    StructureLightWallBulbGreen
+AlwaysPoweredlightOrange:   StructureLightWallBulbOrange
+AlwaysPoweredlightRed:      StructureLightWallBulbRed
+AlwaysPoweredlightPink:     StructureLightWallBulbPink
+AlwaysPoweredlightYellow:   StructureLightWallBulbYellow
+
+AlwaysPoweredStrobeLight:   null
+PoweredStrobeLightEmpty:    null
+PoweredStrobeLightPolice:   null
+PoweredStrobeLightSiren:    null
+PoweredStrobeLightEpsilon:  null
+
+EmergencyLight: null # TODO
+
+LightBulbBroken: null # TODO
+LightTubeBroken: null # TODO
+
 ## other
 
 #Grille:         StructureGrille

@@ -6,6 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Client._Pinwheel.Light;
 
 /// <inhertidoc/>
+/// <remarks>We wouldn't need this if <see cref="SharedAppearanceSystem"> had proxies for <see cref="SpriteSystem"> setters.</remarks>
 public sealed partial class ClientLightFixtureSystem : LightFixtureSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;

@@ -4526,8 +4526,6 @@ entities:
       on: True
     - type: ApcPowerReceiver
       powerLoad: 0
-    - type: DamageOnInteract
-      isDamageActive: False
 - proto: PoweredWarmSmallLight
   entities:
   - uid: 360

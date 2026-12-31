@@ -23,48 +23,6 @@
 
 # Recipes
 
-## Lights
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: LightTube
-  result: LightTube
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: LedLightTube
-  result: LedLightTube
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: SodiumLightTube
-  result: SodiumLightTube
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: ExteriorLightTube
-  result: ExteriorLightTube
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: LightBulb
-  result: LightBulb
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: LedLightBulb
-  result: LedLightBulb
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: DimLightBulb
-  result: DimLightBulb
-
-- type: latheRecipe
-  parent: BaseLightRecipe
-  id: WarmLightBulb
-  result: WarmLightBulb
-
 # Light Packages
 
 - type: latheRecipe

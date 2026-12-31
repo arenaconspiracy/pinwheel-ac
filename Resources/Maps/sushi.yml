@@ -124386,8 +124386,6 @@ entities:
           occludes: True
     - type: ApcPowerReceiver
       powerLoad: 0
-    - type: DamageOnInteract
-      isDamageActive: False
   - uid: 16923
     components:
     - type: Transform
@@ -124401,8 +124399,6 @@ entities:
           occludes: True
     - type: ApcPowerReceiver
       powerLoad: 0
-    - type: DamageOnInteract
-      isDamageActive: False
   - uid: 16925
     components:
     - type: Transform
@@ -124417,8 +124413,6 @@ entities:
           occludes: True
     - type: ApcPowerReceiver
       powerLoad: 0
-    - type: DamageOnInteract
-      isDamageActive: False
 - proto: PoweredlightExterior
   entities:
   - uid: 594
@@ -125467,8 +125461,6 @@ entities:
       powerLoad: 0
     - type: DeviceLinkSink
       invokeCounter: 1
-    - type: DamageOnInteract
-      isDamageActive: False
   - uid: 16917
     components:
     - type: Transform
@@ -125484,8 +125476,6 @@ entities:
       powerLoad: 0
     - type: DeviceLinkSink
       invokeCounter: 1
-    - type: DamageOnInteract
-      isDamageActive: False
 - proto: PoweredWarmSmallLight
   entities:
   - uid: 18176

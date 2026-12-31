@@ -48,7 +48,7 @@
       visible: false
   - type: EntityProvider
     entityCounter:
-      LightTube: 10
+      LightTubeFluorescent: 10
 
 - type: entity
   parent: BoxLighttube
@@ -58,7 +58,7 @@
   components:
   - type: EntityProvider
     entityCounter:
-      ExteriorLightTube: 10
+      LightTubeExterior: 10
 
 - type: entity
   parent: BoxLighttube
@@ -68,7 +68,7 @@
   components:
   - type: EntityProvider
     entityCounter:
-      LedLightTube: 10
+      LightTubeLed: 10
 
 - type: entity
   parent: BoxLighttube
@@ -78,7 +78,7 @@
   components:
   - type: EntityProvider
     entityCounter:
-      SodiumLightTube: 10
+      LightTubeSodium: 10
 
 - type: entity
   parent: BaseLightPackage
@@ -95,7 +95,7 @@
       visible: false
   - type: EntityProvider
     entityCounter:
-      LightBulb: 10
+      LightBulbIncandescent: 10
 
 - type: entity
   parent: BoxLightbulb
@@ -105,7 +105,7 @@
   components:
   - type: EntityProvider
     entityCounter:
-      DimLightBulb: 10
+      LightBulbDim: 10
 
 - type: entity
   parent: BoxLightbulb
@@ -115,7 +115,7 @@
   components:
   - type: EntityProvider
     entityCounter:
-      WarmLightBulb: 10
+      LightBulbWarm: 10
 
 - type: entity
   parent: BoxLightbulb
@@ -125,7 +125,7 @@
   components:
   - type: EntityProvider
     entityCounter:
-      LedLightBulb: 10
+      LightBulbLed: 10
 
 - type: entity
   parent: BaseLightPackage
@@ -142,8 +142,8 @@
       visible: false
   - type: EntityProvider
     entityCounter:
-      LightTube: 5
-      LightBulb: 5
+      LightTubeFluorescent: 5
+      LightBulbIncandescent: 5
 
 - type: entity
   parent: BoxLightMixed
@@ -153,8 +153,8 @@
   components:
   - type: EntityProvider
     entityCounter:
-      LedLightTube: 5
-      LedLightBulb: 5
+      LightTubeLed: 5
+      LightBulbLed: 5
 
 - type: entity
   parent: BoxLightbulb
@@ -164,12 +164,12 @@
   components:
   - type: EntityProvider
     entityCounter:
-      LightBulbCrystalCyan: 2
-      LightBulbCrystalBlue: 2
-      LightBulbCrystalGreen: 2
-      LightBulbCrystalPink: 2
-      LightBulbCrystalRed: 2
-      LightBulbCrystalOrange: 2
+      LightBulbColoredCyan: 2
+      LightBulbColoredBlue: 2
+      LightBulbColoredGreen: 2
+      LightBulbColoredPink: 2
+      LightBulbColoredRed: 2
+      LightBulbColoredOrange: 2
 
 - type: entity
   parent: BoxLighttube
@@ -179,9 +179,9 @@
   components:
   - type: EntityProvider
     entityCounter:
-      LightTubeCrystalCyan: 2
-      LightTubeCrystalBlue: 2
-      LightTubeCrystalGreen: 2
-      LightTubeCrystalPink: 2
-      LightTubeCrystalRed: 2
-      LightTubeCrystalOrange: 2
+      LightTubeColoredCyan: 2
+      LightTubeColoredBlue: 2
+      LightTubeColoredGreen: 2
+      LightTubeColoredPink: 2
+      LightTubeColoredRed: 2
+      LightTubeColoredOrange: 2

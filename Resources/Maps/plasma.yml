@@ -139891,8 +139891,6 @@ entities:
       powerLoad: 0
     - type: DeviceLinkSink
       invokeCounter: 2
-    - type: DamageOnInteract
-      isDamageActive: False
 - proto: PoweredWarmSmallLight
   entities:
   - uid: 9583

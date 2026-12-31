@@ -59,6 +59,12 @@ public abstract partial class LightFixtureSystem : EntitySystem
 
     // TODO: read properties on container insert
 
+    // TODO: break bulb on damage
+
+    // TODO: bulb insertion, removal
+
+    // TODO: light replacer
+
     protected virtual void UpdateLightGlow(Entity<LightFixtureComponent> ent)
     {
         _light.SetEnabled(ent.Owner, ent.Comp.StatusGlowing);

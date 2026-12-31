@@ -1,9 +1,14 @@
+# BaseStructureLightBase
+# BaseStructureLightWallTube
+# BaseStructureLightWallBulb
+# BaseStructureLightFloorTube
+
 - type: entity
   abstract: true
   parent:
   - BaseStructure
   - StructureHealthFurnitureStrong
-  id: BaseStructureLightGeneric
+  id: BaseStructureLightBase
   placement:
     mode: SnapgridCenter
     snap: [ Wallmount ]
@@ -31,12 +36,14 @@
           2: { state: broken, visible: true }
           3: { state: burned, visible: true }
   - type: Appearance
+
   - type: PointLight
     color: "#FFE4C3" # 5000K temperature
     energy: 0.8
     radius: 10
     softness: 1
     offset: 0, -1.25
+
   - type: Clickable
   - type: InteractionOutline
   # physics
@@ -44,15 +51,19 @@
     fixtures:
       fix1:
         density: &FixtureDensity 190
+
   - type: PlacementReplacement
     key: lights
+
   - type: DamageOnInteract
     damage:
       types:
         Heat: 2
     popupText: powered-light-component-burn-hand
+
   - type: WallMount
     arc: 180
+
   # sound
   - type: AmbientOnPowered
   - type: AmbientSound
@@ -60,15 +71,21 @@
     range: 2
     sound:
       path: /Audio/Ambience/Objects/light_hum.ogg
+
   # functional
   - type: LightFixture
+    soundGlow:
+      collection: LightFixtureGlow
+
   - type: ContainerContainer
     containers:
       LightFixtureComponent: !type:ContainerSlot
+
   - type: ApcPowerReceiver
   - type: ExtensionCableReceiver
   - type: Damageable
     damageModifierSets: SteelMod # the presumably glass bulb will have steel resistance but that's functionally irrelevant
+
   - type: Destructible
     thresholds:
     - trigger:
@@ -85,7 +102,7 @@
   parent:
   - BaseStructure
   - StructureHealthFurnitureStrong
-  id: BaseStructureLightGenericDestroyed
+  id: BaseStructureLightBaseDestroyed
   suffix: Destroyed
   placement:
     mode: SnapgridCenter
@@ -129,7 +146,7 @@
 
 - type: entity
   abstract: true
-  parent: BaseStructureLightGeneric
+  parent: BaseStructureLightBase
   id: BaseStructureLightWallTube
   name: tube light fixture
   components:
@@ -157,7 +174,7 @@
 
 - type: entity
   abstract: true
-  parent: BaseStructureLightGeneric
+  parent: BaseStructureLightBase
   id: BaseStructureLightWallBulb
   name: lightbulb fixture
   components:
@@ -175,7 +192,7 @@
 
 - type: entity
   abstract: true
-  parent: BaseStructureLightGeneric
+  parent: BaseStructureLightBase
   id: BaseStructureLightFloorTube
   name: light post
   components:
@@ -189,3 +206,8 @@
           radius: 0.3
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
+
+- type: soundCollection
+  id: LightFixtureGlow
+  files:
+  - /Audio/Machines/light_tube_on.ogg

@@ -26,6 +26,10 @@ public sealed partial class NewLightBulbComponent : Component
     [DataField]
     [ViewVariables(VVAccess.ReadWrite)]
     public float LightRadius = 5f;
+    
+    [DataField]
+    [ViewVariables(VVAccess.ReadWrite)]
+    public float PowerDraw = 60f; // TODO: not implemented
 }
 
 [Serializable]

@@ -418,10 +418,10 @@
           prob: 0.15
         - id: BrokenBottle
           prob: 0.15
-        - id: LightTubeBroken
-          prob: 0.15
-        - id: LightBulbBroken
-          prob: 0.15
+        # id: LightTubeBroken # TODO - Pinwheel
+        # prob: 0.15
+        # id: LightBulbBroken
+        # prob: 0.15
         - id: MobMouseDead
           prob: 0.1
         - id: Syringe

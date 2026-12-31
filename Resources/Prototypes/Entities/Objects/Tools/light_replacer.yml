@@ -35,8 +35,8 @@
   components:
   - type: EntityProvider
     entityCounter:
-      LightTube: 8
-      LightBulb: 5
+      LightTubeFluorescent: 8
+      LightBulbIncandescent: 5
 
 # The following entities are solely used for sprites in the radial menu.
 - type: entity

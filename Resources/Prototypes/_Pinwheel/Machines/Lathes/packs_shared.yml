@@ -37,7 +37,6 @@
   - RecipeLightBulbDim
   - RecipeLightBulbFluorescent
   - RecipeLightBulbLed
-  - RecipeLightBulbService
   - RecipeLightBulbWarm
   - RecipeLightTubeExterior
   - RecipeLightTubeFluorescent

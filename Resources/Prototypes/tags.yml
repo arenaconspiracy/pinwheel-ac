@@ -872,9 +872,6 @@
   id: Lemon # CargoBounty: BountyLemon
 
 - type: Tag
-  id: LightBulb # Storage whitelist: BoxLightbulb. ConstructionGraph: HelmetJustice
-
-- type: Tag
   id: LightReplacer # Storage whitelist: ClothingBeltJanitor. ItemMapper: ClothingBeltJanitor
 
 - type: Tag

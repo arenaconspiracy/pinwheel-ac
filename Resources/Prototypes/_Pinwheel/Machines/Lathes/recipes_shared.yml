@@ -110,47 +110,42 @@
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightBulbDim
-  result: DimLightBulb
+  result: LightBulbDim
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightBulbFluorescent
-  result: LightBulb
+  result: LightBulbIncandescent
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightBulbLed
-  result: LedLightBulb
-
-- type: latheRecipe
-  parent: BaseRecipeLight
-  id: RecipeLightBulbService
-  result: ServiceLightBulb
+  result: LightBulbLed
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightBulbWarm
-  result: WarmLightBulb
+  result: LightBulbWarm
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightTubeExterior
-  result: ExteriorLightTube
+  result: LightTubeExterior
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightTubeFluorescent
-  result: LightTube
+  result: LightTubeFluorescent
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightTubeLed
-  result: LedLightTube
+  result: LightTubeLed
 
 - type: latheRecipe
   parent: BaseRecipeLight
   id: RecipeLightTubeSodium
-  result: SodiumLightTube
+  result: LightTubeSodium
 
 # Power Cells
 - type: latheRecipe

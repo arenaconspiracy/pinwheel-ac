@@ -10,32 +10,40 @@
   id: StructureLightFloorTubeExterior
   suffix: Basic, Exterior
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: ExteriorLightTube
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeExterior
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeFluorescent
   suffix: Basic, Fluorescent
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTube
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeFluorescent
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeLed
   suffix: Basic, LED
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LedLightTube
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeLed
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeSodium
   suffix: Basic, Sodium
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: SodiumLightTube
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeSodium
 
 ## colored
 
@@ -44,61 +52,77 @@
   id: StructureLightFloorTubeBlack
   suffix: Colored, black
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalBlack
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredBlack
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeRed
   suffix: Colored, red
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalRed
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredRed
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubePink
   suffix: Colored, pink
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalPink
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredPink
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeBlue
   suffix: Colored, blue
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalBlue
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredBlue
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeCyan
   suffix: Colored, cyan
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalCyan
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredCyan
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeGreen
   suffix: Colored, green
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalGreen
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredGreen
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeYellow
   suffix: Colored, yellow
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalYellow
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredYellow
 
 - type: entity
   parent: BaseStructureLightFloorTube
   id: StructureLightFloorTubeOrange
   suffix: Colored, orange
   components:
-  - type: PoweredLight
-    hasLampOnSpawn: LightTubeCrystalOrange
+  - type: ContainerFill
+    containers:
+      LightFixtureComponent:
+      - LightTubeColoredOrange
