@@ -74,24 +74,59 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnFrameExamined(
-        Entity<NewMachineFrameComponent> ent,
+        Entity<NewMachineFrameComponent> frame,
         ref ExaminedEvent args)
     {
-        if (!ent.Comp.HasBoard)
+        if (!frame.Comp.HasBoard)
         {
             args.PushMarkup(Loc.GetString("machine-frame-ex-no-board"));
             return;
         }
 
-        var meta = MetaData(ent.Comp.ContainerBoard.ContainedEntities[0]);
+        var meta = MetaData(frame.Comp.ContainerBoard.ContainedEntities[0]);
         args.PushMarkup(Loc.GetString(
             "machine-frame-ex-held-board",
             ("board", meta.EntityName)),
             priority: 2);
 
+        if (CheckProgress(frame))
+        {
+            args.PushMarkup(
+                Loc.GetString("machine-frame-ready"),
+                priority: 1);
+            return;
+        }
+
+        string parts = $"";
+
+        foreach (var pair in frame.Comp.PartsRequired)
+        {
+            string part = "";
+            int amount =
+                (pair.Value.Amount - frame.Comp.PartsProgress[pair.Key]);
+
+            if (pair.Value.ExamineName != null)
+                part = Loc.GetString(pair.Value.ExamineName);
+            else
+            {
+                if (ProtoMan.Resolve<EntityPrototype>(
+                    (string)pair.Value.DefaultEntity,
+                    out var def))
+                    part = def.Name;
+            }
+
+            if (amount == 0)
+                continue;
+
+            parts += $"\n" + Loc.GetString(
+                "machine-frame-ex-part",
+                ("name", part),
+                ("amount", amount));
+        }
+
         args.PushMarkup(Loc.GetString(
-            "machine-frame-ex-missing-parts",
-            ("parts", "Sample Text")), // TODO
+            "machine-frame-ex-parts-list",
+            ("parts", parts)),
             priority: 1);
     }
 
@@ -302,6 +337,9 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
     private bool CheckProgress(Entity<NewMachineFrameComponent> frame)
     {
+        if (frame.Comp.PartsRequired.Count == 0)
+            return true; // always complete if it needs no parts
+
         bool matched = true;
 
         foreach (var pair in frame.Comp.PartsRequired)
