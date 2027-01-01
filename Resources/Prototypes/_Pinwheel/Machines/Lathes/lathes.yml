@@ -2,6 +2,7 @@
 - type: entity
   abstract: true
   parent:
+  - StructureHealthFurnitureStrong
   - BaseMachineFloor
   id: BaseMachineLathe
   name: lathe
@@ -33,9 +34,11 @@
     key: enum.LatheUiKey.Key
   - type: ActivatableUIRequiresPower
 
-  # functional
+  # behavior
   - type: MachineDestruction
     frame: MachineFrameFloor
+    soundDestroy:
+      collection: MachineDestructionGeneric
   - type: WiresPanel
 
   - type: ExtensionCableReceiver

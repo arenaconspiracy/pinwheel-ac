@@ -9,10 +9,7 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._Pinwheel.MachineConstruction;
 
-/// <summary>Tracks construction parts for a contained <see cref="NewMachineBoardComponent"/>.</summary>
-[RegisterComponent]
-[NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)]
-public sealed partial class NewMachineFrameComponent : Component
+public abstract partial class MachineContainersComponent : Component
 {
     [ViewVariables]
     public ContainerSlot ContainerBoard = default!;
@@ -21,8 +18,14 @@ public sealed partial class NewMachineFrameComponent : Component
     public Container ContainerParts = default!;
 
     [ViewVariables]
-    public bool HasBoard => ContainerBoard?.ContainedEntities.Count != 0;
+    public bool HasBoard => ContainerBoard.ContainedEntities.Count != 0;
+}
 
+/// <summary>Tracks construction parts for a contained <see cref="NewMachineBoardComponent"/>.</summary>
+[RegisterComponent]
+[NetworkedComponent, AutoGenerateComponentState(fieldDeltas: true)]
+public sealed partial class NewMachineFrameComponent : MachineContainersComponent
+{
     /// <summary>The machine variant this frame is used for.</summary>
     [DataField(required: true)]
     [ViewVariables(VVAccess.ReadWrite)]

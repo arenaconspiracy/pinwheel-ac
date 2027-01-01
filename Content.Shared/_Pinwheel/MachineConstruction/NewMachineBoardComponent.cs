@@ -64,7 +64,7 @@ public partial struct PartDefinition
     public ProtoId<TagPrototype>? TagFilter;
 
     [DataField(required: true)]
-    public EntProtoId DefaultEntity;
+    public EntProtoId DefaultEntity = default!;
 
     [DataField(required: true)]
     public int Amount;

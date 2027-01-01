@@ -6,7 +6,9 @@
 
 - type: entity
   abstract: true
-  parent: BaseStructure
+  parent:
+  - StructureHealthFurnitureStrong
+  - BaseStructure
   id: BaseMachineIntercom
   name: intercom
   description: "Has a toggleable microphone & speaker to send & receive voices over installed frequencies.\nHas space for 3 internal encryption keys."
@@ -92,6 +94,8 @@
 
   - type: MachineDestruction
     board: BoardIntercom
+    soundDestroy:
+      collection: MachineDestructionGeneric
   - type: WiresPanelSecurity
   - type: WiresPanel
   - type: Wires

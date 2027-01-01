@@ -3,6 +3,10 @@
 # BaseMachineWall
 # BaseBoardBasic
 
+# these don't define MachineDestruction because
+# A) these parent to the machine frames to which the behaviors are non-applicable
+# B) mapped machines like the bluespace mailbox and crew monitoring server must be indestructible
+
 - type: entity
   abstract: true
   parent: BaseStructure

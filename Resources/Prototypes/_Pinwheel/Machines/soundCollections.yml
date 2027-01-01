@@ -1,0 +1,8 @@
+- type: soundCollection
+  id: MachineDestructionGeneric
+  files:
+  - /Audio/Effects/metal_break1.ogg
+  - /Audio/Effects/metal_break2.ogg
+  - /Audio/Effects/metal_break3.ogg
+  - /Audio/Effects/metal_break4.ogg
+  - /Audio/Effects/metal_break5.ogg

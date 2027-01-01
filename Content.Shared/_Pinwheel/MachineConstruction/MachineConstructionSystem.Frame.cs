@@ -16,6 +16,7 @@ namespace Content.Shared._Pinwheel.MachineConstruction;
 /// <summary>
 /// Handles transforming a board & frame into a target machine given the parts,
 /// and conversion back into such on destruction.
+/// As well as examine text for machine boards.
 /// </summary>
 /// <seealso cref="NewMachineBoardComponent"/>
 /// <seealso cref="NewMachineDestructionComponent"/>
@@ -37,13 +38,13 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
     [SubscribeLocalEvent]
     private void OnFrameComponentInit(
-        Entity<NewMachineFrameComponent> ent,
+        Entity<NewMachineFrameComponent> frame,
         ref ComponentInit args)
     {
-        ent.Comp.ContainerBoard = _container.EnsureContainer<ContainerSlot>(
-            ent, ContainerBoard);
-        ent.Comp.ContainerParts = _container.EnsureContainer<Container>(
-            ent, ContainerParts);
+        frame.Comp.ContainerBoard = _container.EnsureContainer<ContainerSlot>(
+            frame, ContainerBoard);
+        frame.Comp.ContainerParts = _container.EnsureContainer<Container>(
+            frame, ContainerParts);
     }
 
     [SubscribeLocalEvent]
@@ -135,6 +136,9 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         Entity<NewMachineFrameComponent> frame,
         ref MachineFrameCancelDoAfterEvent args)
     {
+        if (!_net.IsServer)
+            return; // TODO this should be predicted properly
+
         if (args.Cancelled)
             return;
 
@@ -166,6 +170,9 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         Entity<NewMachineFrameComponent> frame,
         ref MachineFrameCompleteDoAfterEvent args)
     {
+        if (!_net.IsServer)
+            return; // TODO this should be predicted properly
+
         if (args.Cancelled)
             return;
 
@@ -173,11 +180,38 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             || !ProtoMan.Resolve(frame.Comp.TargetMachine, out _))
             return;
 
+        ReplaceFrame(frame);
+    }
+
+    private void ReplaceFrame(Entity<NewMachineFrameComponent> frame)
+    {
+        if (!ProtoMan.Resolve(frame.Comp.TargetMachine, out var _))
+            return;
+
         var xform = Transform(frame);
 
-        SpawnAtPosition(frame.Comp.TargetMachine, xform.Coordinates);
+        // TODO: this runs MapInit on the machine before we can insert the old parts
+        var newUid = PredictedSpawnAtPosition(
+            frame.Comp.TargetMachine,
+            xform.Coordinates);
+
+        if (!TryComp<MachineDestructionComponent>(newUid, out var newComp)
+            || newComp.ContainerBoard == null
+            || newComp.ContainerParts == null)
+            return;
+
+        if (frame.Comp.ContainerBoard.ContainedEntity is not null)
+            _container.Insert(
+                frame.Comp.ContainerBoard.ContainedEntity.Value,
+                newComp.ContainerBoard,
+                force: true);
+
+        List<EntityUid> oldParts = new (frame.Comp.ContainerParts.ContainedEntities);
+
+        foreach (var part in oldParts)
+            _container.Insert(part, newComp.ContainerParts, force: true);
+
         QueueDel(frame);
-        // TODO: transfer containers to target machine?
     }
 
     private bool TryCancel(
@@ -382,6 +416,16 @@ public sealed partial class MachineConstructionSystem : EntitySystem
 
         frame.Comp.PartsProgress = newProgress;
         DirtyField(frame.AsNullable(), nameof(frame.Comp.PartsProgress));
+    }
+
+    /// <summary>Simple check for board presence when spawning from e.g. destruction.</summary>
+    public void UpdateFrameVisuals(Entity<NewMachineFrameComponent?> frame)
+    {
+        if (!Resolve(frame, ref frame.Comp))
+            return;
+
+        if (frame.Comp.ContainerBoard.ContainedEntities.Count > 0)
+            _appearance.SetData(frame, NewMachineFrameVisuals.Body, true);
     }
 }
 
