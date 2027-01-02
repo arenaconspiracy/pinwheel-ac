@@ -131,6 +131,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
             priority: 1);
     }
 
+    // TODO: prediction
     [SubscribeLocalEvent]
     private void OnFrameCancelDoAfter(
         Entity<NewMachineFrameComponent> frame,
@@ -165,6 +166,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         _appearance.SetData(frame, NewMachineFrameVisuals.Body, false);
     }
 
+    // TODO: prediction
     [SubscribeLocalEvent]
     private void OnFrameCompleteDoAfter(
         Entity<NewMachineFrameComponent> frame,
@@ -183,6 +185,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         ReplaceFrame(frame);
     }
 
+    // TODO: prediction
     private void ReplaceFrame(Entity<NewMachineFrameComponent> frame)
     {
         if (!ProtoMan.Resolve(frame.Comp.TargetMachine, out var _))
@@ -299,6 +302,7 @@ public sealed partial class MachineConstructionSystem : EntitySystem
         return inserted;
     }
 
+    // TODO: prediction
     /// <remarks>This method is too big and too nested for its own good.</remarks>
     private bool TryInsertPart(
         Entity<NewMachineFrameComponent> frame,

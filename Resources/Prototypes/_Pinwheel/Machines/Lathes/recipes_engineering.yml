@@ -129,7 +129,7 @@
 - type: latheRecipe
   parent: BaseRecipeBoard
   id: RecipeBoardEngineeringIntercom
-  result: IntercomElectronics
+  result: BoardIntercom
 
 - type: latheRecipe
   parent: BaseRecipeBoard

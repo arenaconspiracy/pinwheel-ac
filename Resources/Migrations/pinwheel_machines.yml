@@ -16,10 +16,29 @@ GravityGenerator:                       MachineGravityGenerator
 GravityGeneratorMini:                   MachineGravityGeneratorMini
 
 ## frames
-#MachineFrameDestroyed: ?? # TODO
-UnfinishedMachineFrame: MachineFrameFloor
-MachineFrame:           MachineFrameFloor
-#DisposalMachineFrame:  ?? # TODO
+MachineFrameDestroyed: SheetSteel10 # TODO?
+#UnfinishedMachineFrame: MachineFrameFloor # TODO: FUCKING MAPLOADER
+#MachineFrame:           MachineFrameFloor
+
+## generic
+# intercoms
+IntercomAssembly:    MachineFrameWall
+IntercomConstructed: MachineFrameWall
+IntercomElectronics: BoardIntercom
+
+Intercom:            MachineIntercomWall
+IntercomAll:         MachineIntercomWallCommand # imporant distinction
+IntercomCommand:     MachineIntercomWallCommand
+IntercomCommon:      MachineIntercomWallCommon
+IntercomEngineering: MachineIntercomWallEngineering
+IntercomFreelance:   null
+IntercomMedical:     MachineIntercomWallMedical
+IntercomScience:     MachineIntercomWallScience
+IntercomSecurity:    MachineIntercomWallSecurity
+IntercomService:     MachineIntercomWallService
+IntercomSupply:      MachineIntercomWallCargo
+
+ScrapIntercom: SheetSteel1
 
 ## lathes
 Biogenerator:      MachineLatheBiogenerator

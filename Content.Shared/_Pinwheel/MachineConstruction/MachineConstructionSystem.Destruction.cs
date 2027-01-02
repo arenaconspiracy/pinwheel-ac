@@ -88,6 +88,7 @@ public sealed partial class MachineConstructionSystem
         ref MachineDeconstructionEvent args)
     => ReplaceMachine(machine);
 
+    // TODO: prediction
     /// <remarks>Copypasted from the frame method. I couldn't make it polymorphic.</remarks>
     private void ReplaceMachine(Entity<MachineDestructionComponent> machine)
     {

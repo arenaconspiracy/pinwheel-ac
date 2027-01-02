@@ -1,8 +1,20 @@
 # BaseMachineIntercom
 # BoardIntercom
+
 # MachineIntercomFloor
 # MachineIntercomTable
 # MachineIntercomWall
+
+# MachineIntercomFloorCargo
+# MachineIntercomFloorCommand
+# MachineIntercomFloorCommon
+# MachineIntercomFloorEngineering
+# MachineIntercomFloorMedical
+# MachineIntercomFloorScience
+# MachineIntercomFloorSecurity
+# MachineIntercomFloorService
+
+# [same in table and wall variants]
 
 - type: entity
   abstract: true
@@ -63,19 +75,7 @@
     singleUser: true
 
   # functional
-  - type: ApcPowerReceiver
-    load: 100
-  - type: ExtensionCableReceiver
-  - type: Electrified
-    enabled: false
-    usesApcPower: true
-
-  - type: ContainerContainer
-    containers:
-     #board: !type:Container
-      key_slots: !type:Container
-
-  - type: TelecomExempt
+  - type: Intercom
   - type: EncryptionKeyHolder
     keySlots: 3
     keysExtractionMethod: Prying
@@ -84,19 +84,33 @@
     unobstructedRequired: true
     listenRange: 2
     toggleOnInteract: false
+
+  - type: ContainerContainer
+    containers:
+     #board: !type:Container
+      key_slots: !type:Container
+
+  - type: TelecomExempt
   - type: RadioSpeaker
     toggleOnInteract: false
   - type: VoiceOverride
     speechVerbOverride: Electricity
   - type: Speech
     speechVerb: Robotic
-  - type: Intercom
+
+  - type: ApcPowerReceiver
+    load: 100
+  - type: ExtensionCableReceiver
+  - type: Electrified
+    enabled: false
+    usesApcPower: true
 
   - type: MachineDestruction
     board: BoardIntercom
     soundDestroy:
       collection: MachineDestructionGeneric
-  - type: WiresPanelSecurity
+
+  - type: WiresPanelSecurity # TODO: this is controlled by construction graph behaviors. we need a different interface for it
   - type: WiresPanel
   - type: Wires
     boardName: wires-board-name-intercom
@@ -150,3 +164,265 @@
     sprite: _Pinwheel/Machines/Intercom/wall.rsi
   - type: MachineDestruction
     frame: MachineFrameWall
+
+## Filled floor
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorCargo
+  suffix: Floor, Cargo
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyCargo
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorCommand
+  suffix: Floor, Command
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyCommand
+
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorCommon
+  suffix: Floor, Common
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorEngineering
+  suffix: Floor, Engineering
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyEngineering
+
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorMedical
+  suffix: Floor, Medical
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyMedical
+
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorScience
+  suffix: Floor, Science
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyScience
+
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorSecurity
+  suffix: Floor, Security
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeySecurity
+
+- type: entity
+  parent: MachineIntercomFloor
+  id: MachineIntercomFloorService
+  suffix: Floor, Service
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyService
+
+## Filled table
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableCargo
+  suffix: Table, Cargo
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyCargo
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableCommand
+  suffix: Table, Command
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyCommand
+
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableCommon
+  suffix: Table, Common
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableEngineering
+  suffix: Table, Engineering
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyEngineering
+
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableMedical
+  suffix: Table, Medical
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyMedical
+
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableScience
+  suffix: Table, Science
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyScience
+
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableSecurity
+  suffix: Table, Security
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeySecurity
+
+- type: entity
+  parent: MachineIntercomTable
+  id: MachineIntercomTableService
+  suffix: Table, Service
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyService
+
+## Filled wall
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallCargo
+  suffix: Wall, Cargo
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyCargo
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallCommand
+  suffix: Wall, Command
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyCommand
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallCommon
+  suffix: Wall, Common
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallEngineering
+  suffix: Wall, Engineering
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyEngineering
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallMedical
+  suffix: Wall, Medical
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyMedical
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallScience
+  suffix: Wall, Science
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyScience
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallSecurity
+  suffix: Wall, Security
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeySecurity
+
+- type: entity
+  parent: MachineIntercomWall
+  id: MachineIntercomWallService
+  suffix: Wall, Service
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+        - EncryptionKeyCommon
+        - EncryptionKeyService

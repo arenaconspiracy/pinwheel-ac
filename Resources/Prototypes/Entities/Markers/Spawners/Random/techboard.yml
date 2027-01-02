@@ -19,7 +19,7 @@
         - id: FireAlarmElectronics
         - id: DoorElectronics
         - id: FirelockElectronics
-        - id: IntercomElectronics
+        - id: BoardIntercom
         - id: APCElectronics
         - id: SignalTimerElectronics
         - id: APECircuitboard
